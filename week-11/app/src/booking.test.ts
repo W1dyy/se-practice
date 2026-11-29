@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { canBook, checkRequest } from './booking';
+import { availabilityReason, canBook, checkRequest } from './booking';
 
 const fixture = () => ({ now: 540, blocked: false, bookings: [{ start: 600, end: 660 }] });
 
@@ -125,4 +125,64 @@ test('R3 AC4 AC5: a valid touching request is Available, has no error and leaves
   expect(checkRequest({ now: '09:00', start: '11:00', end: '12:00', endOfDay: false }, r))
     .toEqual({ error: '', result: true });
   expect(r.bookings).toEqual(before);
+});
+
+// ---------- availabilityReason: same rules and order as canBook ----------
+
+test('REASON AC1: start >= end, or outside the day, is invalid_time', () => {
+  expect(availabilityReason({ ...fixture(), start: 720, end: 720 })).toBe('invalid_time');
+  expect(availabilityReason({ ...fixture(), start: 750, end: 720 })).toBe('invalid_time');
+  expect(availabilityReason({ ...fixture(), start: 1380, end: 1441 })).toBe('invalid_time');
+  expect(availabilityReason({ ...fixture(), start: -1, end: 30, now: -2, bookings: [] })).toBe('invalid_time');
+});
+
+test('REASON AC1: a start not after now is past_time', () => {
+  expect(availabilityReason({ ...fixture(), start: 540, end: 570 })).toBe('past_time');
+  expect(availabilityReason({ ...fixture(), start: 539, end: 570 })).toBe('past_time');
+});
+
+test('REASON AC2: 121 minutes is too_long, 120 is available', () => {
+  expect(availabilityReason({ ...fixture(), start: 720, end: 841 })).toBe('too_long');
+  expect(availabilityReason({ ...fixture(), start: 720, end: 840 })).toBe('available');
+});
+
+test('REASON AC3: a blocked room is room_blocked', () => {
+  expect(availabilityReason({ ...fixture(), start: 660, end: 720, blocked: true })).toBe('room_blocked');
+});
+
+test('REASON AC4: overlap vs touching endpoints', () => {
+  expect(availabilityReason({ ...fixture(), start: 630, end: 690 })).toBe('overlap');
+  expect(availabilityReason({ ...fixture(), start: 660, end: 720 })).toBe('available');
+  expect(availabilityReason({ ...fixture(), start: 570, end: 600 })).toBe('available');
+});
+
+test('REASON order: the first failing rule wins', () => {
+  // past AND too long AND blocked AND overlapping -> past_time (checked before the others)
+  expect(availabilityReason({ now: 900, start: 500, end: 700, blocked: true, bookings: [{ start: 600, end: 660 }] })).toBe('past_time');
+  // too long AND blocked AND overlapping -> too_long
+  expect(availabilityReason({ now: 0, start: 500, end: 700, blocked: true, bookings: [{ start: 600, end: 660 }] })).toBe('too_long');
+  // blocked AND overlapping -> room_blocked
+  expect(availabilityReason({ now: 0, start: 630, end: 690, blocked: true, bookings: [{ start: 600, end: 660 }] })).toBe('room_blocked');
+});
+
+test('REASON F1: canBook is true exactly when availabilityReason is available (grid)', () => {
+  const bookings = [{ start: 600, end: 660 }];
+  for (let start = -30; start <= 1470; start += 15) {
+    for (let end = start - 30; end <= start + 150; end += 15) {
+      for (const blocked of [false, true]) {
+        const request = { start, end, now: 540, blocked, bookings };
+        expect(canBook(request)).toBe(availabilityReason(request) === 'available');
+      }
+    }
+  }
+  expect(bookings).toEqual([{ start: 600, end: 660 }]);
+});
+
+test('REASON AC5: availabilityReason is deterministic and does not mutate bookings', () => {
+  const { bookings, ...rest } = fixture();
+  const before = structuredClone(bookings);
+  const request = { ...rest, start: 630, end: 690, bookings };
+  expect(availabilityReason(request)).toBe('overlap');
+  expect(availabilityReason(request)).toBe('overlap');
+  expect(bookings).toEqual(before);
 });
