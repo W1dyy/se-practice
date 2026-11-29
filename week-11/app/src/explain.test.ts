@@ -27,7 +27,7 @@ const unavailable = (reasonCode: ReasonCode, over: Partial<ExplanationInput> = {
 const returning = (value: unknown): ExplainAdapter => async () => value;
 
 describe('F3 input validation', () => {
-  test.each([
+  const badInputs: [string, unknown][] = [
     ['not an object', null],
     ['a string', 'Room A-101 11:00-12:00'],
     ['empty roomLabel', input({ roomLabel: '' })],
@@ -43,12 +43,15 @@ describe('F3 input validation', () => {
     ['unknown reasonCode', { ...input(), reasonCode: 'maybe' }],
     ['isAvailable true with a failing reason', input({ reasonCode: 'overlap' })],
     ['isAvailable false with available', input({ isAvailable: false })],
-  ])('rejects %s without calling the adapter', async (_, raw) => {
-    expect(validateExplanationInput(raw).ok).toBe(false);
-    const adapter = vi.fn(mockAdapter);
-    const result = await explainAvailability(raw, adapter, 100);
-    expect(result.kind).toBe('rejected');
-    expect(adapter).not.toHaveBeenCalled();
+  ];
+  test('rejects each of the 15 malformed inputs without calling the adapter', async () => {
+    for (const [name, raw] of badInputs) {
+      expect(validateExplanationInput(raw).ok, name).toBe(false);
+      const adapter = vi.fn(mockAdapter);
+      const result = await explainAvailability(raw, adapter, 100);
+      expect(result.kind, name).toBe('rejected');
+      expect(adapter, name).not.toHaveBeenCalled();
+    }
   });
 
   test('accepts a 60-character label after trimming, and 24:00 as an end', () => {
@@ -64,7 +67,7 @@ describe('F3 input validation', () => {
 });
 
 describe('F2 output validation', () => {
-  test.each([
+  const badOutputs: [string, unknown][] = [
     ['not an object', 'Room A-101 is available.'],
     ['missing explanation', { text: 'Room A-101 is available.' }],
     ['empty explanation', { explanation: '   ' }],
@@ -77,8 +80,9 @@ describe('F2 output validation', () => {
     ['disagreement (says unavailable)', { explanation: 'Room A-101 is unavailable from 11:00 to 12:00.' }],
     ['no availability wording', { explanation: 'Room A-101 at 11:00.' }],
     ['a booking-decision claim', { explanation: 'Room A-101 is available and your booking is confirmed.' }],
-  ])('rejects an Available explanation that is %s', (_, raw) => {
-    expect(validateExplanationOutput(raw, input()).ok).toBe(false);
+  ];
+  test('rejects each of the 12 bad Available explanations', () => {
+    for (const [name, raw] of badOutputs) expect(validateExplanationOutput(raw, input()).ok, name).toBe(false);
   });
 
   test('rejects an Unavailable explanation that says the room is available', () => {
@@ -102,14 +106,16 @@ describe('F2 output validation', () => {
 });
 
 describe('mock adapter', () => {
-  test.each(REASON_CODES.map(code => [code]))('builds a valid, agreeing explanation for %s with no network', async code => {
+  test('builds a valid, agreeing explanation for each of the six codes with no network', async () => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch');
-    const i = code === 'available' ? input() : unavailable(code);
-    const result = await explainAvailability(i, mockAdapter, 100);
-    expect(result.kind).toBe('generated');
-    if (result.kind === 'generated') {
-      expect(validateExplanationOutput({ explanation: result.explanation }, i).ok).toBe(true);
-      expect(result.explanation).toContain('Room A-101');
+    for (const code of REASON_CODES) {
+      const i = code === 'available' ? input() : unavailable(code);
+      const result = await explainAvailability(i, mockAdapter, 100);
+      expect(result.kind, code).toBe('generated');
+      if (result.kind === 'generated') {
+        expect(validateExplanationOutput({ explanation: result.explanation }, i).ok, code).toBe(true);
+        expect(result.explanation, code).toContain('Room A-101');
+      }
     }
     expect(fetchSpy).not.toHaveBeenCalled();
     fetchSpy.mockRestore();
@@ -219,13 +225,15 @@ describe('no client-side secrets or provider calls under src/', () => {
     expect(Object.keys(sources)).toEqual(expect.arrayContaining(['./booking.ts', './explain.ts', './App.tsx']));
   });
 
-  test.each(Object.entries(sources))('%s has no key, env secret, provider SDK or provider URL', (_, code) => {
-    expect(code).not.toMatch(/VITE_\w*(KEY|TOKEN|SECRET)/i);
-    expect(code).not.toMatch(/import\.meta\.env|process\.env/);
-    expect(code).not.toMatch(/\bsk-[A-Za-z0-9_-]{10,}/);
-    expect(code).not.toMatch(/from\s+['"](openai|@anthropic-ai\/[\w-]+|@google\/generative-ai|@google\/genai|cohere-ai|@mistralai\/[\w-]+)['"]/);
-    expect(code).not.toMatch(/https?:\/\/[\w.-]*(openai|anthropic|googleapis|generativelanguage|mistral|cohere)\.\w+/i);
-    expect(code).not.toMatch(/\bfetch\s*\(/);
+  test('no source file has a key, env secret, provider SDK or provider URL', () => {
+    for (const [file, code] of Object.entries(sources)) {
+      expect(code, file).not.toMatch(/VITE_\w*(KEY|TOKEN|SECRET)/i);
+      expect(code, file).not.toMatch(/import\.meta\.env|process\.env/);
+      expect(code, file).not.toMatch(/\bsk-[A-Za-z0-9_-]{10,}/);
+      expect(code, file).not.toMatch(/from\s+['"](openai|@anthropic-ai\/[\w-]+|@google\/generative-ai|@google\/genai|cohere-ai|@mistralai\/[\w-]+)['"]/);
+      expect(code, file).not.toMatch(/https?:\/\/[\w.-]*(openai|anthropic|googleapis|generativelanguage|mistral|cohere)\.\w+/i);
+      expect(code, file).not.toMatch(/\bfetch\s*\(/);
+    }
   });
 });
 
