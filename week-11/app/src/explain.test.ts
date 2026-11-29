@@ -320,3 +320,18 @@ test('E9 F4: an adapter that throws (simulated API failure) gives the fallback',
   expect(out).toMatchObject({ kind: 'fallback', cause: 'error' });
   if (out.kind === 'fallback') expect(out.explanation).toMatch(/is available/);
 });
+
+// ---------- regression tests for the verified review findings (lab-report.md section 7.3) ----------
+import { validateExplanationOutput as validateV } from './explain';
+
+test('V1 F2: a one-letter room label "a" does not break a correct generated explanation', async () => {
+  const out = await explainE({ ...caseInput('11:00', '12:00'), roomLabel: 'a' }, mockE, 1000);
+  expect(out.kind).toBe('generated');
+});
+
+test('V2 F2: an unavailable explanation that gives a different reason than reasonCode is rejected', () => {
+  const blocked = { roomLabel: 'Room A-101', start: '11:00', end: '12:00', isAvailable: false, reasonCode: 'room_blocked' as const };
+  expect(validateV({ explanation: 'Room A-101 is unavailable because it overlaps a booking by Prof Smith.' }, blocked).ok).toBe(false);
+  expect(validateV({ explanation: 'Room A-101 is unavailable; booking cancelled.' }, blocked).ok).toBe(false);
+  expect(validateV({ explanation: 'Room A-101 is unavailable from 11:00 to 12:00 because the room is blocked.' }, blocked).ok).toBe(true);
+});

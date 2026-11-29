@@ -1,0 +1,52 @@
+
+ RUN  v3.2.4 .../se-practice/week-11/app
+
+ ❯ src/explain.test.ts (65 tests | 2 failed) 103ms
+   × V1 F2: a one-letter room label "a" does not break a correct generated explanation 8ms
+     → expected 'fallback' to be 'generated' // Object.is equality
+   × V2 F2: an unavailable explanation that gives a different reason than reasonCode is rejected 3ms
+     → expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/explain.test.ts > V1 F2: a one-letter room label "a" does not break a correct generated explanation
+AssertionError: expected 'fallback' to be 'generated' // Object.is equality
+
+Expected: "generated"
+Received: "fallback"
+
+ ❯ src/explain.test.ts:329:20
+    327| test('V1 F2: a one-letter room label "a" does not break a correct gene…
+    328|   const out = await explainE({ ...caseInput('11:00', '12:00'), roomLab…
+    329|   expect(out.kind).toBe('generated');
+       |                    ^
+    330| });
+    331| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/explain.test.ts > V2 F2: an unavailable explanation that gives a different reason than reasonCode is rejected
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/explain.test.ts:334:124
+    332| test('V2 F2: an unavailable explanation that gives a different reason …
+    333|   const blocked = { roomLabel: 'Room A-101', start: '11:00', end: '12:…
+    334|   expect(validateV({ explanation: 'Room A-101 is unavailable because i…
+       |                                                                                                                            ^
+    335|   expect(validateV({ explanation: 'Room A-101 is unavailable; booking …
+    336|   expect(validateV({ explanation: 'Room A-101 is unavailable from 11:0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 97 passed (99)
+   Start at  18:16:20
+   Duration  1.02s (transform 230ms, setup 0ms, collect 446ms, tests 164ms, environment 1ms, prepare 956ms)
+
