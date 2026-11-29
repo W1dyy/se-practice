@@ -108,7 +108,8 @@ export function validateExplanationOutput(raw: unknown, input: ExplanationInput)
 
   // The room label is user data: remove it before checking wording, times and sentences, so a
   // label such as "Blocked Lab 10.30" cannot make a correct explanation fail or a wrong one pass.
-  const text = explanation.replace(new RegExp(escapeRegExp(input.roomLabel), 'gi'), ' the room ');
+  // Only whole occurrences are masked: a label like "a" must not cut letters out of "available" (V1).
+  const text = explanation.replace(new RegExp(`(?<![\\w])${escapeRegExp(input.roomLabel)}(?![\\w])`, 'gi'), ' the room ');
 
   // Names no time the request does not contain.
   const allowed = new Set([input.start, input.end]);

@@ -1,0 +1,14 @@
+diff --git a/week-11/app/src/explain.ts b/week-11/app/src/explain.ts
+index 703ddad..9c72b50 100644
+--- a/week-11/app/src/explain.ts
++++ b/week-11/app/src/explain.ts
+@@ -108,7 +108,8 @@ export function validateExplanationOutput(raw: unknown, input: ExplanationInput)
+ 
+   // The room label is user data: remove it before checking wording, times and sentences, so a
+   // label such as "Blocked Lab 10.30" cannot make a correct explanation fail or a wrong one pass.
+-  const text = explanation.replace(new RegExp(escapeRegExp(input.roomLabel), 'gi'), ' the room ');
++  // Only whole occurrences are masked: a label like "a" must not cut letters out of "available" (V1).
++  const text = explanation.replace(new RegExp(`(?<![\\w])${escapeRegExp(input.roomLabel)}(?![\\w])`, 'gi'), ' the room ');
+ 
+   // Names no time the request does not contain.
+   const allowed = new Set([input.start, input.end]);
