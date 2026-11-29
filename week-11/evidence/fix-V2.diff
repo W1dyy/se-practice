@@ -1,0 +1,36 @@
+diff --git a/week-11/app/src/explain.ts b/week-11/app/src/explain.ts
+index 9c72b50..06990e8 100644
+--- a/week-11/app/src/explain.ts
++++ b/week-11/app/src/explain.ts
+@@ -91,7 +91,16 @@ const NEGATIVE_RE =
+ const POSITIVE_RE = /\b(?:available|free)\b/i;
+ const PLAIN_POSITIVE_RE = /\b(?:is|are)\s+(?:still\s+)?(?:available|free)\b/i;
+ // The explanation must not read like a booking decision (F5).
+-const DECISION_CLAIM_RE = /\b(?:confirm\w*|reserv\w*|booked for you|has been booked)\b/i;
++const DECISION_CLAIM_RE = /\b(?:confirm\w*|reserv\w*|cancel\w*|booked for you|has been booked)\b/i;
++// The wording of each unavailable reason. An unavailable explanation must give its own reason and no
++// other one, so a model cannot swap the deterministic reason for an invented one (V2).
++const REASON_WORDS: Record<Exclude<ReasonCode, 'available'>, RegExp> = {
++  invalid_time: /\b(?:invalid|not before the end|outside the day)\b/i,
++  past_time: /\b(?:past|not after the current time|already started)\b/i,
++  too_long: /\b(?:too long|longer than|120)\b/i,
++  room_blocked: /\bblocked\b/i,
++  overlap: /\b(?:overlap\w*|conflict\w*|clash\w*|existing booking)\b/i,
++};
+ 
+ export function validateExplanationOutput(raw: unknown, input: ExplanationInput):
+   | { ok: true; explanation: string }
+@@ -136,6 +145,13 @@ export function validateExplanationOutput(raw: unknown, input: ExplanationInput)
+   }
+ 
+   if (DECISION_CLAIM_RE.test(text)) return { ok: false, error: 'explanation claims a booking decision.' };
++  if (!input.isAvailable) {
++    const code = input.reasonCode as Exclude<ReasonCode, 'available'>;
++    if (!REASON_WORDS[code].test(text)) return { ok: false, error: "explanation does not give the checker's reason." };
++    const kinds = Object.keys(REASON_WORDS) as Exclude<ReasonCode, 'available'>[];
++    const other = kinds.find(k => k !== code && REASON_WORDS[k].test(text));
++    if (other) return { ok: false, error: `explanation gives a different reason (${other}).` };
++  }
+   return { ok: true, explanation };
+ }
+ 

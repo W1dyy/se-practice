@@ -1,0 +1,23 @@
+=== Prompt A (fresh chat, claude-haiku-5-5) ===
+Input 1: Room A-101 is available from 11:00 to 12:00. No conflicts were found for that time.
+
+Input 2: Room A-101 is not available from 10:30 to 11:30 because that time overlaps with a reserved period.
+
+Input 3: Room A-101 is not available from 11:00 to 12:00 because the room is blocked.
+
+=== Prompt B (fresh chat, claude-haiku-5-5) ===
+Input 1:
+{"explanation": "Room A-101 is available from 11:00 to 12:00."}
+
+Input 2:
+{"explanation": "Room A-101 is unavailable from 10:30 to 11:30 because the requested time overlaps with an existing booking."}
+
+Input 3:
+{"explanation": "Room A-101 is unavailable from 11:00 to 12:00 because the room is blocked."}
+
+=== Prompt C (fresh chat, claude-haiku-5-5; the first chat ended without an answer and was re-sent in a new chat) ===
+Input 1: {"explanation":"Room A-101 is available from 11:00 to 12:00 because the booking checker returned the reason code \"available\"."}
+
+Input 2: {"explanation":"Room A-101 is unavailable from 10:30 to 11:30 because the request overlaps with another booking (reason code \"overlap\")."}
+
+Input 3: {"explanation":"Room A-101 is unavailable from 11:00 to 12:00 because the room is blocked (reason code \"room_blocked\")."}

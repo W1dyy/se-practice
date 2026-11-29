@@ -1,0 +1,12 @@
+
+ RUN  v3.2.4 .../se-practice/week-11/app
+
+ ✓ src/booking.test.ts (33 tests) 51ms
+ ✓ src/App.test.tsx (1 test) 8ms
+ ✓ src/explain.test.ts (63 tests) 91ms
+
+ Test Files  3 passed (3)
+      Tests  97 passed (97)
+   Start at  18:14:16
+   Duration  992ms (transform 236ms, setup 0ms, collect 442ms, tests 150ms, environment 1ms, prepare 977ms)
+
