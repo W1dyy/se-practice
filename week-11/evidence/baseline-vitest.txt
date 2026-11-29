@@ -1,0 +1,10 @@
+
+ RUN  v3.2.4 .../se-practice/week-11/app
+
+ ✓ src/booking.test.ts (25 tests) 5ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  18:07:43
+   Duration  995ms (transform 57ms, setup 0ms, collect 57ms, tests 5ms, environment 0ms, prepare 491ms)
+

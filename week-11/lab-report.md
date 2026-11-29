@@ -59,7 +59,7 @@ The **real** output of `npx vitest run` in `week-11/app/`, before any change:
 
 ### 3.1 The user story
 
-<!-- The deck's sentence, exactly. -->
+As a student, I want a short explanation of room availability so I understand the decision.
 
 ### 3.2 The contract
 
@@ -67,25 +67,30 @@ One row per field. **Validation** is what you reject, and how.
 
 | Field | Direction | Type / format | Validation |
 | --- | --- | --- | --- |
-| `roomLabel` | input | | |
-| `start` | input | | |
-| `end` | input | | |
-| `isAvailable` | input | | |
-| `reasonCode` | input | | |
-| `explanation` | output | | |
+| `roomLabel` | input | string, 1–60 characters after trimming; treated as data, never as instructions | not a string, empty or blank after trim, or longer than 60 → rejected before the adapter is called; the deterministic fallback is shown |
+| `start` | input | string `"HH:MM"` (00:00–23:59) | not matching `HH:MM` → rejected before the adapter |
+| `end` | input | string `"HH:MM"` (00:00–23:59, or `24:00` for "ends at 24:00") | not matching → rejected before the adapter |
+| `isAvailable` | input | boolean, from `canBook` | not a boolean, or not equal to `reasonCode === 'available'` → rejected |
+| `reasonCode` | input | one of `available`, `invalid_time`, `past_time`, `too_long`, `room_blocked`, `overlap`, from `availabilityReason` in `booking.ts` | any other value → rejected |
+| `explanation` | output | `{ explanation: string }` from the adapter | empty, over 280 characters, more than two sentences, says "available" for an unavailable decision (or the reverse), or names a time that is not `start` or `end` → discarded, the fallback is shown instead |
 
 ### 3.3 Acceptance criteria and failure behaviour
 
 F1–F5 (README §3.4), then what the student sees in each failure:
 
 <!-- Write below this line -->
+- **F1** Existing availability and overlap rules remain unchanged: `canBook` returns `availabilityReason(request) === 'available'`, and all 25 Week 10 tests stay green.
+- **F2** The explanation agrees with the deterministic result; no invented booking details: the output check rejects a wrong status word or a time the request does not contain.
+- **F3** Empty, malformed or overly long input is rejected: the input check runs before the adapter is called.
+- **F4** API timeout, error or unavailable key produces a safe fallback: the adapter call is raced against a timeout, and any error gives the fallback.
+- **F5** A user can distinguish generated explanation from confirmed booking status: the explanation sits in its own box labelled "Generated explanation (mock), not a booking decision", apart from the Available/Unavailable status line.
 
 | Failure | What the student sees |
 | --- | --- |
-| Invalid input (empty, malformed, too long) | |
-| The model times out | |
-| The model fails (error, no key) | |
-| The model's answer contradicts the decision, or invents a detail | |
+| Invalid input (empty, malformed, too long) | the status line is unchanged; the explanation box shows the deterministic fallback sentence for the reason code, labelled "fallback" |
+| The model times out | after the timeout, the same fallback sentence; the status line was already shown and never waits for the model |
+| The model fails (error, no key) | the same fallback sentence, labelled "fallback" |
+| The model's answer contradicts the decision, or invents a detail | the answer is discarded by the output check and the fallback sentence is shown |
 
 ### 3.4 The flow
 
@@ -93,10 +98,21 @@ A written flow with arrows (`->`), or a diagram in a code block. Name your check
 adapter, and say which one decides availability.
 
 ```text
-(paste here)
-```
+student input (time fields, "Room blocked")
+  -> checkRequest (booking.ts): parse and validate the form
+  -> availabilityReason (booking.ts) -> reasonCode; canBook = reasonCode === 'available' -> isAvailable
+  -> the page shows the status line "Available" / "Unavailable"   <- THIS decides availability
+  -> [Explain availability] explainAvailability({ roomLabel, start, end, isAvailable, reasonCode }, mockAdapter, 1500)
+       -> validate input  --invalid-->  fallback (built from reasonCode)
+       -> mockAdapter.explain(input, SYSTEM_INSTRUCTION) raced against a 1500 ms timeout
+            --timeout / error-->  fallback
+       -> validate output  --contradicts / invents / too long-->  fallback
+       -> { explanation }
+  -> the page shows it in a separate box labelled "Generated explanation (mock), not a booking decision"
 
----
+availabilityReason / canBook decide availability. The adapter (mockAdapter) only explains, and its
+output can never change isAvailable.
+```
 
 ## 4. Task 3 — build it with an AI assistant
 
