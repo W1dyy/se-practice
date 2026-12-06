@@ -32,6 +32,7 @@ written by me:** no — they were produced by the Claude Code agent at the stude
 
 **Anything I accepted from the AI without fully understanding it:**
 <!-- Name the file and the part. An honest entry here costs far less than a blank one that turns out to be untrue. -->
+The student has not yet personally reviewed the generated work; no understanding is asserted on the student's behalf. The report's judgements and the §10 reflection are AI drafts and should be rewritten by the student.
 
 Signed: pending — not signed by the assistant
 Date: 2026-12-06
