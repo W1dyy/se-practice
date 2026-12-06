@@ -1,0 +1,12 @@
+
+ RUN  v3.2.4 .../se-practice/sis-05/project
+
+ ✓ src/catalog.test.ts (10 tests) 10ms
+ ✓ src/booking.test.ts (22 tests) 24ms
+ ✓ src/filter.test.ts (9 tests) 11ms
+
+ Test Files  3 passed (3)
+      Tests  41 passed (41)
+   Start at  20:16:47
+   Duration  1.05s (transform 230ms, setup 0ms, collect 396ms, tests 45ms, environment 1ms, prepare 1.24s)
+
