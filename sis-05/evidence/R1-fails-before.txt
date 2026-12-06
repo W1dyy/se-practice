@@ -1,0 +1,131 @@
+
+ RUN  v3.2.4 .../se-practice/sis-05/project
+
+ ❯ src/parseAttendees.test.ts (8 tests | 8 failed) 13ms
+   × R1: "abc" is rejected 7ms
+     → parseAttendees is not a function
+   × R1: empty text is rejected 1ms
+     → parseAttendees is not a function
+   × R1: "0" is rejected (below 1) 1ms
+     → parseAttendees is not a function
+   × R1: "-3" is rejected (negative) 0ms
+     → parseAttendees is not a function
+   × R1: "2.5" is rejected (not a whole number) 1ms
+     → parseAttendees is not a function
+   × R1: "501" is rejected (above 500) 0ms
+     → parseAttendees is not a function
+   × R1: "1" is accepted (lower bound) 0ms
+     → parseAttendees is not a function
+   × R1: "12" is accepted 2ms
+     → parseAttendees is not a function
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/parseAttendees.test.ts > R1: "abc" is rejected
+TypeError: parseAttendees is not a function
+ ❯ rejected src/parseAttendees.test.ts:7:18
+      5| // instead of being coerced to 0, which made every room match.
+      6| const rejected = (text: string) => {
+      7|   const result = parseAttendees(text);
+       |                  ^
+      8|   expect(result.ok).toBe(false);
+      9|   if (!result.ok) expect(result.error.length).toBeGreaterThan(0);
+ ❯ src/parseAttendees.test.ts:12:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/parseAttendees.test.ts > R1: empty text is rejected
+TypeError: parseAttendees is not a function
+ ❯ rejected src/parseAttendees.test.ts:7:18
+      5| // instead of being coerced to 0, which made every room match.
+      6| const rejected = (text: string) => {
+      7|   const result = parseAttendees(text);
+       |                  ^
+      8|   expect(result.ok).toBe(false);
+      9|   if (!result.ok) expect(result.error.length).toBeGreaterThan(0);
+ ❯ src/parseAttendees.test.ts:13:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/parseAttendees.test.ts > R1: "0" is rejected (below 1)
+TypeError: parseAttendees is not a function
+ ❯ rejected src/parseAttendees.test.ts:7:18
+      5| // instead of being coerced to 0, which made every room match.
+      6| const rejected = (text: string) => {
+      7|   const result = parseAttendees(text);
+       |                  ^
+      8|   expect(result.ok).toBe(false);
+      9|   if (!result.ok) expect(result.error.length).toBeGreaterThan(0);
+ ❯ src/parseAttendees.test.ts:14:45
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/parseAttendees.test.ts > R1: "-3" is rejected (negative)
+TypeError: parseAttendees is not a function
+ ❯ rejected src/parseAttendees.test.ts:7:18
+      5| // instead of being coerced to 0, which made every room match.
+      6| const rejected = (text: string) => {
+      7|   const result = parseAttendees(text);
+       |                  ^
+      8|   expect(result.ok).toBe(false);
+      9|   if (!result.ok) expect(result.error.length).toBeGreaterThan(0);
+ ❯ src/parseAttendees.test.ts:15:47
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/parseAttendees.test.ts > R1: "2.5" is rejected (not a whole number)
+TypeError: parseAttendees is not a function
+ ❯ rejected src/parseAttendees.test.ts:7:18
+      5| // instead of being coerced to 0, which made every room match.
+      6| const rejected = (text: string) => {
+      7|   const result = parseAttendees(text);
+       |                  ^
+      8|   expect(result.ok).toBe(false);
+      9|   if (!result.ok) expect(result.error.length).toBeGreaterThan(0);
+ ❯ src/parseAttendees.test.ts:16:58
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/parseAttendees.test.ts > R1: "501" is rejected (above 500)
+TypeError: parseAttendees is not a function
+ ❯ rejected src/parseAttendees.test.ts:7:18
+      5| // instead of being coerced to 0, which made every room match.
+      6| const rejected = (text: string) => {
+      7|   const result = parseAttendees(text);
+       |                  ^
+      8|   expect(result.ok).toBe(false);
+      9|   if (!result.ok) expect(result.error.length).toBeGreaterThan(0);
+ ❯ src/parseAttendees.test.ts:17:49
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/parseAttendees.test.ts > R1: "1" is accepted (lower bound)
+TypeError: parseAttendees is not a function
+ ❯ src/parseAttendees.test.ts:19:10
+     17| test('R1: "501" is rejected (above 500)', () => rejected('501'));
+     18| test('R1: "1" is accepted (lower bound)', () => {
+     19|   expect(parseAttendees('1')).toEqual({ ok: true, attendees: 1 });
+       |          ^
+     20| });
+     21| test('R1: "12" is accepted', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/parseAttendees.test.ts > R1: "12" is accepted
+TypeError: parseAttendees is not a function
+ ❯ src/parseAttendees.test.ts:22:10
+     20| });
+     21| test('R1: "12" is accepted', () => {
+     22|   expect(parseAttendees('12')).toEqual({ ok: true, attendees: 12 });
+       |          ^
+     23| });
+     24| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  8 failed | 41 passed (49)
+   Start at  20:23:23
+   Duration  909ms (transform 133ms, setup 0ms, collect 236ms, tests 32ms, environment 1ms, prepare 1.46s)
+
