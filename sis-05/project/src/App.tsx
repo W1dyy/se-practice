@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ROOMS, EQUIPMENT } from './rooms';
-import { filterRooms } from './filter';
+import { filterRooms, parseAttendees } from './filter';
 import { checkRoom } from './booking';
 import { fmt, readTimes } from './time';
 
@@ -17,7 +17,9 @@ export default function App() {
   const [endOfDay, setEndOfDay] = useState(false);
   const [checked, setChecked] = useState(false);
 
-  const matches = filterRooms(ROOMS, { attendees: Number(attendees) || 0, equipment });
+  // R1: invalid attendees text never reaches filterRooms; the page shows the error instead of rooms.
+  const parsed = parseAttendees(attendees);
+  const matches = parsed.ok ? filterRooms(ROOMS, { attendees: parsed.attendees, equipment }) : [];
   // The selected room is always one of the matches, so a filter can never leave a stale room (F4, F5).
   const room = matches.find(r => r.id === roomId) ?? matches[0];
 
@@ -45,7 +47,9 @@ export default function App() {
         </div>
       </fieldset>
 
-      {matches.length === 0 ? (
+      {!parsed.ok ? (
+        <p className="error" role="alert">{parsed.error}</p>
+      ) : matches.length === 0 ? (
         <p className="empty" role="status">
           No room fits {attendees || 0} attendees{equipment.length ? ` with ${equipment.join(' + ')}` : ''}. Lower the number of attendees or remove an equipment item.
         </p>
