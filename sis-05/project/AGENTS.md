@@ -13,9 +13,10 @@ Teaching project: no login, no database, no network calls, no real people or roo
 - `src/rooms.ts` — data only: the `Room` and `Interval` types, `EQUIPMENT`, the fictional `ROOMS`.
 - `src/booking.ts` — the availability rules: `canBook` (start < end inside the day, start after now,
   at most 120 minutes, not blocked, no overlap; touching is not an overlap) and `checkRoom`.
-- `src/filter.ts` — `filterRooms`: capacity ≥ attendees and ALL selected equipment.
+- `src/filter.ts` — `filterRooms`: capacity ≥ attendees and ALL selected equipment. Blocked rooms stay listed; `checkRoom` reports them Unavailable.
 - `src/time.ts` — form helpers: `toMinutes`, `fmt`, `readTimes`.
 - `src/App.tsx` — the page: form state and rendering only; it imports every rule.
+- `src/main.tsx` — the entry point that renders `App`.
 - `src/*.test.ts` — Vitest suites, each with its own fixed test catalog.
 
 ## Setup
@@ -47,5 +48,5 @@ Teaching project: no login, no database, no network calls, no real people or roo
 - Never commit secrets: no API keys, tokens, passwords or `.env` files.
 - Never deploy or publish the project to production or any public host.
 - Never run destructive commands: no `rm -rf`, `git reset --hard`, force-push or deleting files outside your change.
-- Never add, remove or upgrade a dependency or package without human review of the change to `package.json` and `package-lock.json`.
+- Never add, remove or upgrade a dependency or package without human review of the change to `package.json` and `package-lock.json`; do not run `npm update` or `npm audit fix`.
 - Do not merge or push to `main`; a human reviews and approves every pull request before merge.
