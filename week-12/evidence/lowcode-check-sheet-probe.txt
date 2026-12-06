@@ -1,0 +1,9 @@
+﻿T4 | start=11:30 dur=0 blocked=no now=09:00 | B7=ЛОЖЬ value2=False | B8=invalid_time | B9=Enter a whole number of minutes from 1 to 120 that ends by 24:00.
+T5 | start=11:30 dur=121 blocked=no now=09:00 | B7=ЛОЖЬ value2=False | B8=too_long | B9=A booking can last at most 120 minutes.
+T6 | start=08:00 dur=30 blocked=no now=09:00 | B7=ЛОЖЬ value2=False | B8=past_time | B9=Choose a start time later than now.
+T7 | start=13:00 dur=60 blocked=no now=09:00 | B7=ИСТИНА value2=True | B8=available | B9=Room A-101 is available 13:00-14:00.
+now blank | start=11:30 dur=60 blocked=no now= | B7=ИСТИНА value2=True | B8=available | B9=Room A-101 is available 11:30-12:30.
+now abc | start=11:30 dur=60 blocked=no now=abc | B7=#ЗНАЧ! value2=-2146826273 | B8=#ЗНАЧ! | B9=#ЗНАЧ!
+blocked y | start=11:30 dur=60 blocked=y now=09:00 | B7=ИСТИНА value2=True | B8=available | B9=Room A-101 is available 11:30-12:30.
+blocked Yes | start=11:30 dur=60 blocked=Yes now=09:00 | B7=ЛОЖЬ value2=False | B8=room_blocked | B9=Room A-101 is blocked.
+formula in duration | ERROR Call was rejected by callee. (Exception from HRESULT: 0x80010001 (RPC_E_CALL_REJECTED))
