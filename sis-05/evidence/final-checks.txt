@@ -1,0 +1,21 @@
+$ npx vitest run
+
+ RUN  v3.2.4 .../se-practice/sis-05/project
+
+ ✓ src/filter.test.ts (9 tests) 7ms
+ ✓ src/parseAttendees.test.ts (8 tests) 7ms
+ ✓ src/rooms.test.ts (2 tests) 5ms
+ ✓ src/booking.test.ts (22 tests) 9ms
+ ✓ src/catalog.test.ts (10 tests) 9ms
+
+ Test Files  5 passed (5)
+      Tests  51 passed (51)
+   Start at  20:24:24
+   Duration  993ms (transform 263ms, setup 0ms, collect 456ms, tests 36ms, environment 1ms, prepare 1.82s)
+
+$ npx tsc --noEmit   (no output, exit code 0)
+$ npm run build
+dist/index.html                   0.43 kB │ gzip:  0.29 kB
+dist/assets/index-CfYftzI4.css    1.25 kB │ gzip:  0.51 kB
+dist/assets/index-B4T-s2AB.js   146.83 kB │ gzip: 47.49 kB
+✓ built in 601ms

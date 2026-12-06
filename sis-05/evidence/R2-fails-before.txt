@@ -1,0 +1,48 @@
+
+ RUN  v3.2.4 .../se-practice/sis-05/project
+
+ ❯ src/rooms.test.ts (2 tests | 2 failed) 19ms
+   × R2: the ROOMS array, every room and every bookings list are frozen 14ms
+     → expected false to be true // Object.is equality
+   × R2: pushing a booking into the catalog throws and leaves it unchanged 4ms
+     → expected [Function] to throw an error
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/rooms.test.ts > R2: the ROOMS array, every room and every bookings list are frozen
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/rooms.test.ts:7:34
+      5| // change) may push a booking into it or flip a room's blocked flag at…
+      6| test('R2: the ROOMS array, every room and every bookings list are froz…
+      7|   expect(Object.isFrozen(ROOMS)).toBe(true);
+       |                                  ^
+      8|   for (const room of ROOMS) {
+      9|     expect(Object.isFrozen(room)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/rooms.test.ts > R2: pushing a booking into the catalog throws and leaves it unchanged
+AssertionError: expected [Function] to throw an error
+ ❯ src/rooms.test.ts:16:101
+     14| test('R2: pushing a booking into the catalog throws and leaves it unch…
+     15|   const before = JSON.stringify(ROOMS);
+     16|   expect(() => (ROOMS[0].bookings as { start: number; end: number }[])…
+       |                                                                                                     ^
+     17|   expect(JSON.stringify(ROOMS)).toBe(before);
+     18| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 49 passed (51)
+   Start at  20:23:48
+   Duration  943ms (transform 148ms, setup 0ms, collect 288ms, tests 50ms, environment 1ms, prepare 1.84s)
+

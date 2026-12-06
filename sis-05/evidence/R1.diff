@@ -1,0 +1,55 @@
+diff --git a/sis-05/project/src/App.tsx b/sis-05/project/src/App.tsx
+index a3ff5bd..248cab9 100644
+--- a/sis-05/project/src/App.tsx
++++ b/sis-05/project/src/App.tsx
+@@ -1,6 +1,6 @@
+ import { useState } from 'react';
+ import { ROOMS, EQUIPMENT } from './rooms';
+-import { filterRooms } from './filter';
++import { filterRooms, parseAttendees } from './filter';
+ import { checkRoom } from './booking';
+ import { fmt, readTimes } from './time';
+ 
+@@ -17,7 +17,9 @@ export default function App() {
+   const [endOfDay, setEndOfDay] = useState(false);
+   const [checked, setChecked] = useState(false);
+ 
+-  const matches = filterRooms(ROOMS, { attendees: Number(attendees) || 0, equipment });
++  // R1: invalid attendees text never reaches filterRooms; the page shows the error instead of rooms.
++  const parsed = parseAttendees(attendees);
++  const matches = parsed.ok ? filterRooms(ROOMS, { attendees: parsed.attendees, equipment }) : [];
+   // The selected room is always one of the matches, so a filter can never leave a stale room (F4, F5).
+   const room = matches.find(r => r.id === roomId) ?? matches[0];
+ 
+@@ -45,7 +47,9 @@ export default function App() {
+         </div>
+       </fieldset>
+ 
+-      {matches.length === 0 ? (
++      {!parsed.ok ? (
++        <p className="error" role="alert">{parsed.error}</p>
++      ) : matches.length === 0 ? (
+         <p className="empty" role="status">
+           No room fits {attendees || 0} attendees{equipment.length ? ` with ${equipment.join(' + ')}` : ''}. Lower the number of attendees or remove an equipment item.
+         </p>
+diff --git a/sis-05/project/src/filter.ts b/sis-05/project/src/filter.ts
+index 5496ab4..ee8ffa8 100644
+--- a/sis-05/project/src/filter.ts
++++ b/sis-05/project/src/filter.ts
+@@ -8,3 +8,16 @@ export function filterRooms(rooms: Room[], criteria: { attendees: number; equipm
+     room.capacity >= criteria.attendees &&
+     criteria.equipment.every(item => room.equipment.includes(item)));
+ }
++
++// R1: the attendees text must be a whole number from 1 to 500. Anything else is rejected with a message
++// instead of being coerced to 0 (which would make every room match). Pure.
++export const MAX_ATTENDEES = 500;
++
++export function parseAttendees(text: string): { ok: true; attendees: number } | { ok: false; error: string } {
++  const trimmed = text.trim();
++  const value = /^\d+$/.test(trimmed) ? Number(trimmed) : NaN;
++  if (!Number.isInteger(value) || value < 1 || value > MAX_ATTENDEES) {
++    return { ok: false, error: `Enter a whole number of attendees from 1 to ${MAX_ATTENDEES}.` };
++  }
++  return { ok: true, attendees: value };
++}
