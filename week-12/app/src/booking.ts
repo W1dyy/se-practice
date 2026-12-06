@@ -66,3 +66,64 @@ export function checkRequest(form: BookingForm, room: RoomState): CheckOutcome {
   }
   return { error: '', result: canBook(request) };
 }
+
+// ---------- Week 12 contract: start + duration, three outputs ----------
+// The rules themselves stay in availabilityReason / canBook above. This section only adds the
+// fixed fictional room, the result shape the page shows, and a deterministic message per code.
+
+export type Booking = Readonly<{ id: string; start: number; end: number }>;
+export type Room = Readonly<{ id: string; name: string; bookings: readonly Booking[] }>;
+
+// Fictional fixed data: Room A-101 with B1 10:00-11:00 and B2 14:00-15:00 on the same day.
+// Deep-frozen so no check (or accidental edit) can change the bookings (SC5).
+export const ROOM_A101: Room = Object.freeze({
+  id: 'a101',
+  name: 'Room A-101',
+  bookings: Object.freeze([
+    Object.freeze({ id: 'B1', start: 600, end: 660 }),
+    Object.freeze({ id: 'B2', start: 840, end: 900 }),
+  ]),
+});
+
+export type AvailabilityResult = { isAvailable: boolean; reasonCode: ReasonCode; message: string };
+
+// Minutes since midnight -> "HH:MM" (1440 -> "24:00").
+export const formatMinutes = (m: number) =>
+  `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+
+// The decision for an already-parsed request. isAvailable comes from canBook and reasonCode from
+// availabilityReason, so the two always agree. Pure: never changes `request` or its bookings.
+// The message is plain text built only from the reason code, the request times and the room data.
+export function checkAvailability(request: BookingRequest, room: Pick<Room, 'name' | 'bookings'>): AvailabilityResult {
+  const reasonCode = availabilityReason(request);
+  const isAvailable = canBook(request);
+  const slot = `${formatMinutes(request.start)}–${formatMinutes(request.end)}`;
+  const minutes = request.end - request.start;
+  let message: string;
+  switch (reasonCode) {
+    case 'available':
+      message = `${room.name} is available for ${slot} (${minutes} minutes).`;
+      break;
+    case 'invalid_time':
+      message = 'The requested time is not valid: it must start before it ends and end by 24:00.';
+      break;
+    case 'past_time':
+      message = `${room.name} is not available: the start ${formatMinutes(request.start)} is not after the current time ${formatMinutes(request.now)}.`;
+      break;
+    case 'too_long':
+      message = `${room.name} is not available: ${minutes} minutes is longer than the 120-minute maximum.`;
+      break;
+    case 'room_blocked':
+      message = `${room.name} is not available: the room is blocked.`;
+      break;
+    case 'overlap': {
+      // Same half-open test as availabilityReason; used only to name the booking in the message.
+      const hit = room.bookings.find(b => request.start < b.end && request.end > b.start);
+      message = hit
+        ? `${room.name} is not available: ${slot} overlaps existing booking ${hit.id} (${formatMinutes(hit.start)}–${formatMinutes(hit.end)}).`
+        : `${room.name} is not available: ${slot} overlaps an existing booking.`;
+      break;
+    }
+  }
+  return { isAvailable, reasonCode, message };
+}
