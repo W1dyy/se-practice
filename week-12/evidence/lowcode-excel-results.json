@@ -1,0 +1,116 @@
+{
+    "tests":  [
+                  {
+                      "id":  "T1",
+                      "expected":  "available",
+                      "reasonCode":  "available",
+                      "isAvailable":  "ИСТИНА",
+                      "message":  "Room A-101 is available 11:30-12:30.",
+                      "matches":  "yes"
+                  },
+                  {
+                      "id":  "T2",
+                      "expected":  "overlap",
+                      "reasonCode":  "overlap",
+                      "isAvailable":  "ЛОЖЬ",
+                      "message":  "Overlaps an existing booking (B1 10:00-11:00 or B2 14:00-15:00).",
+                      "matches":  "yes"
+                  },
+                  {
+                      "id":  "T3",
+                      "expected":  "room_blocked",
+                      "reasonCode":  "room_blocked",
+                      "isAvailable":  "ЛОЖЬ",
+                      "message":  "Room A-101 is blocked.",
+                      "matches":  "yes"
+                  },
+                  {
+                      "id":  "T4",
+                      "expected":  "invalid_time",
+                      "reasonCode":  "invalid_time",
+                      "isAvailable":  "ЛОЖЬ",
+                      "message":  "Enter a whole number of minutes from 1 to 120 that ends by 24:00.",
+                      "matches":  "yes"
+                  },
+                  {
+                      "id":  "T5",
+                      "expected":  "too_long",
+                      "reasonCode":  "too_long",
+                      "isAvailable":  "ЛОЖЬ",
+                      "message":  "A booking can last at most 120 minutes.",
+                      "matches":  "yes"
+                  },
+                  {
+                      "id":  "T6",
+                      "expected":  "past_time",
+                      "reasonCode":  "past_time",
+                      "isAvailable":  "ЛОЖЬ",
+                      "message":  "Choose a start time later than now.",
+                      "matches":  "yes"
+                  },
+                  {
+                      "id":  "T7",
+                      "expected":  "available",
+                      "reasonCode":  "available",
+                      "isAvailable":  "ИСТИНА",
+                      "message":  "Room A-101 is available 13:00-14:00.",
+                      "matches":  "yes"
+                  },
+                  {
+                      "id":  "T8",
+                      "expected":  "unchanged",
+                      "reasonCode":  "unchanged",
+                      "isAvailable":  "",
+                      "message":  "Bookings sheet after T1-T7: still exactly B1 10:00-11:00 and B2 14:00-15:00?",
+                      "matches":  "yes"
+                  }
+              ],
+    "checkSheet":  [
+                       {
+                           "input":  "11:30 | 60 | no",
+                           "isAvailable":  "ИСТИНА",
+                           "reasonCode":  "available",
+                           "message":  "Room A-101 is available 11:30-12:30."
+                       },
+                       {
+                           "input":  "10:30 | 60 | no",
+                           "isAvailable":  "ЛОЖЬ",
+                           "reasonCode":  "overlap",
+                           "message":  "Overlaps an existing booking (B1 10:00-11:00 or B2 14:00-15:00)."
+                       },
+                       {
+                           "input":  "11:30 | 60 | yes",
+                           "isAvailable":  "ЛОЖЬ",
+                           "reasonCode":  "room_blocked",
+                           "message":  "Room A-101 is blocked."
+                       },
+                       {
+                           "input":  "11:30 | abc | no",
+                           "isAvailable":  "ЛОЖЬ",
+                           "reasonCode":  "invalid_time",
+                           "message":  "Enter a whole number of minutes from 1 to 120 that ends by 24:00."
+                       },
+                       {
+                           "input":  "11:30 | -5 | no",
+                           "isAvailable":  "ЛОЖЬ",
+                           "reasonCode":  "invalid_time",
+                           "message":  "Enter a whole number of minutes from 1 to 120 that ends by 24:00."
+                       },
+                       {
+                           "input":  "11:30 | \u003cimg src=x onerror=alert(1)\u003e | no",
+                           "isAvailable":  "ЛОЖЬ",
+                           "reasonCode":  "invalid_time",
+                           "message":  "Enter a whole number of minutes from 1 to 120 that ends by 24:00."
+                       },
+                       {
+                           "input":  "11:30 | 60 | no",
+                           "isAvailable":  "ИСТИНА",
+                           "reasonCode":  "available",
+                           "message":  "Room A-101 is available 11:30-12:30."
+                       }
+                   ],
+    "bookingsAfter":  [
+                          "B1 10:00-11:00",
+                          "B2 14:00-15:00"
+                      ]
+}

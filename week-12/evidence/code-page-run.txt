@@ -1,0 +1,14 @@
+Manual run on the code-based page (localhost:5176, 1280 px), now 09:00, B1 10:00-11:00, B2 14:00-15:00.
+Each line: case | text shown under "Check availability" (isAvailable / reasonCode / message)
+T1 11:30+60      | true / available / Room A-101 is available for 11:30–12:30 (60 minutes).
+T2 10:30+60      | false / overlap / Room A-101 is not available: 10:30–11:30 overlaps existing booking B1 (10:00–11:00).
+T3 11:30+60 blk  | false / room_blocked / Room A-101 is not available: the room is blocked.
+T4 11:30+0       | false / invalid_time / The duration must be greater than zero minutes.
+T5 11:30+121     | false / too_long / Room A-101 is not available: 121 minutes is longer than the 120-minute maximum.
+T6 08:00+30      | false / past_time / Room A-101 is not available: the start 08:00 is not after the current time 09:00.
+T7 13:00+60      | true / available / Room A-101 is available for 13:00–14:00 (60 minutes).
+abc              | false / invalid_time / The duration must be a whole number of minutes, for example 60.
+-5               | false / invalid_time / The duration must be greater than zero minutes.
+<img src=x onerror=alert(1)> | false / invalid_time / The duration must be a whole number of minutes, for example 60.
+T8 bookings after the runs: B1: 10:00–11:00, B2: 14:00–15:00
+<img> elements injected into the page: 0
