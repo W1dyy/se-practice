@@ -49,9 +49,9 @@ checker:                        # from your LAST run of python tests/check_tsis.
   known_fails: [L1]   # every check still FAIL or ERROR, as in report.md 9.3, e.g. [E2]
 
 review_findings:
-  - "finding 1 (accepted): 404.html broke under deep URLs; fixed with a base element, verified on /portfolio/a/b/missing"
-  - "finding 3 (accepted, then debugged): a blocked pop-up cannot be detected; fallback link added and the status text no longer claims a tab opened"
-  - "finding 5 (rejected): hiding the page until the language JSON loads would blank it if the script fails; the English fallback stays"
+  - "FR-10, site/404.html (accepted): the 404 page broke under deep URLs; fixed with a base element, verified by T-13"
+  - "FR-08, site/js/app.js, T-09 (accepted, then debugged): a blocked pop-up cannot be detected; fallback link added and the status text no longer claims a tab opened"
+  - "AC-02, site/js/app.js (rejected): hiding the page until lang/*.json loads would blank it if the script fails; the English fallback stays"
 honesty:
   free_plans_only: no   # yes | no   no subscription, host or domain was bought
   content_truthful: yes   # yes | no   every fact about me on the site is true
