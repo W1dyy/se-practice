@@ -1,0 +1,3 @@
+week-13/app/.gitignore:2:.env	week-13/app/.env
+week-13/app/.gitignore:5:node_modules/	week-13/app/node_modules
+week-13/app/.gitignore:6:dist/	week-13/app/dist
