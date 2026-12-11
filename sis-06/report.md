@@ -1,8 +1,10 @@
 # SIS #06 — Report
 
-**Name:**
-**Group:**
-**Date:**
+**Name:** Bakhytzhan Amir
+**Group:** MON 16:00-19:00
+**Date:** 2026-12-11
+
+**Authorship:** this SIS was carried out by the Claude Code agent (model `claude-opus-5-5`) at the student's request. The main session wrote the code and the Excel workbook, ran every test, and drafted this report. A separate read-only Claude Code subagent (claude-sonnet-5-5) did the review. The student's own review is still pending, and nothing here is signed on the student's behalf (see `AI_USAGE.md`).
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,14 +15,14 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Application (name, and what it does in one line) | |
-| The feature (one line) | |
-| Starting version (`new`, or the commit hash of the unchanged starting version) | |
-| Code-based stack (language, framework) | |
-| Low-code platform and plan | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Environment (OS, browser, editor, runtime versions) | |
+| Application (name, and what it does in one line) | Club Seats: a small page where students reserve seats for a fictional club event (Robotics Club Demo Day) |
+| The feature (one line) | reserve 1–4 seats under a name, rejecting invalid names and seat counts, duplicates, sold-out requests and requests while registration is closed |
+| Starting version (`new`, or the commit hash of the unchanged starting version) | new (first commit 82e8693 holds only the assignment files) |
+| Code-based stack (language, framework) | plain JavaScript (ES modules) and HTML, no framework, no third-party dependencies; tests with Node's built-in `node:test` |
+| Low-code platform and plan | Microsoft Excel (spreadsheet formulas and data validation), free for students through the KBTU Microsoft 365 licence |
+| Assistant (tool) | Claude Code (desktop app): main session for the implementation, a read-only Explore subagent for the review |
+| Exact model (with its version, or `not displayed`) | claude-opus-5-5 (main session); claude-sonnet-5-5 (review subagent) |
+| Environment (OS, browser, editor, runtime versions) | Windows 11 Home; the Claude desktop app's built-in Chromium browser; no editor (files written by the agent); Node v24.14.1, Python 3.11.9; desktop Excel (Microsoft 365, Office16) |
 
 ---
 
@@ -30,6 +32,11 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 <!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
      and what is out of scope. Write below this line -->
+The users are students who want to attend the Robotics Club Demo Day, a fictional campus event with 30 seats. Today the club collects names in a shared chat. People reserve twice under slightly different spellings, ask for more seats than are left, and keep writing after the organisers have closed registration. The organisers then have to clean the list by hand.
+
+The feature is one form: a student enters a name and a number of seats from 1 to 4 and presses Reserve. The page answers with a clear status (confirmed or rejected), a reason code, a message that says what to do, and the number of seats still free. A confirmed reservation is added to the event's list, so a second request under the same name is refused as a duplicate. An organiser switch closes registration, and every request is then refused without changing the list.
+
+In scope: name and seat validation, the duplicate check (case-insensitive, ignoring extra spaces), the capacity check against the 4 seats left out of 30, the closed-registration failure, and one fictional event with fictional sample reservations. Out of scope: accounts and login, payment, e-mail confirmation, cancelling or editing a reservation, several events, and saving anything between page reloads. No real student names or data are used anywhere.
 
 ### 2.2 Acceptance criteria
 
@@ -38,27 +45,29 @@ and one `failure`.
 
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | | | |
-| AC2 | | | |
-| AC3 | | | |
-| AC4 | | | |
+| AC1 | a valid name with 1–4 seats while seats are left shows "Confirmed", reason `confirmed`, and the free seats drop by that number | normal | T1, T2 |
+| AC2 | 0, 5, a fraction or text as the seat count shows "Choose 1 to 4 seats" (`invalid_seats`) and changes nothing | invalid input | T3, T4, T6 |
+| AC3 | an empty name, one character, more than 40 characters, or symbols such as `<script>` shows a name message (`invalid_name`) and changes nothing | invalid input | T5 |
+| AC4 | a second request under a name already on the list (any upper/lower case, extra spaces) is refused as `duplicate`, and the free seats stay the same | normal | T7 |
+| AC5 | asking for more seats than are left is refused as `not_enough_seats` with the number still free, and nothing changes | normal | T9 |
+| AC6 | while registration is closed, every request shows "Registration is closed" (`registration_closed`) and the list stays unchanged | failure | T8 |
 
 ### 2.3 Feature contract
 
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | |
-| Outputs | |
-| Rules | |
-| Error feedback | |
+| Inputs (types, allowed ranges) | `name`: text, 2–40 characters after trimming, only letters (any alphabet), spaces, hyphens and apostrophes. `seats`: a whole number 1–4, typed as text. `registrationOpen`: yes / no (organiser switch). State: the event (capacity 30) and its reservation list (26 seats taken by fictional names) |
+| Outputs | `status` (`confirmed` / `rejected`), `reasonCode` (`confirmed`, `registration_closed`, `invalid_name`, `invalid_seats`, `duplicate`, `not_enough_seats`), `message` (a sentence), `seatsLeft` (a whole number) |
+| Rules | in this order: 1 registration closed → `registration_closed`; 2 name invalid → `invalid_name`; 3 seats not a whole number 1–4 → `invalid_seats`; 4 the normalised name (lower case, single spaces) is already on the list → `duplicate`; 5 seats > seats left → `not_enough_seats`; 6 otherwise `confirmed`, and the reservation is added. Only rule 6 changes the list |
+| Error feedback | registration_closed: "Registration is closed. No seats were reserved."; invalid_name: "Enter your name: 2 to 40 letters."; invalid_seats: "Choose 1 to 4 seats."; duplicate: "<name> already has a reservation."; not_enough_seats: "Only N seats are left. Choose N or fewer." The message is shown as plain text |
 
 Example data, at least three rows:
 
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | name `Mira Ito`, seats `2`, open (4 seats left) | `confirmed`, seatsLeft 2 |
+| 2 | name `Mira Ito`, seats `5`, open | `invalid_seats`, seatsLeft 4, list unchanged |
+| 3 | name `Ben Ode`, seats `1`, registration closed | `registration_closed`, seatsLeft 4, list unchanged |
 
 ---
 
@@ -143,14 +152,15 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | `Mira Ito`, 2 seats, open, fresh list (4 left) | `confirmed`, seatsLeft 2 | | | | |
+| T2 | boundary | `Mira Ito`, 4 seats (the maximum), open, fresh list | `confirmed`, seatsLeft 0 | | | | |
+| T3 | boundary | `Mira Ito`, 5 seats (one past the maximum) | `invalid_seats`, seatsLeft 4, list unchanged | | | | |
+| T4 | boundary | `Mira Ito`, 0 seats (one below the minimum) | `invalid_seats`, seatsLeft 4, list unchanged | | | | |
+| T5 | invalid | name `<script>alert(1)</script>`, 1 seat; also an empty name | `invalid_name`, seatsLeft 4, nothing rendered as HTML | | | | |
+| T6 | invalid | `Mira Ito`, seats `abc`; also `1.5` | `invalid_seats`, seatsLeft 4 | | | | |
+| T7 | repeated | `Mira Ito` 2 seats, then `  mira   ito ` 1 seat | first `confirmed` (2 left), second `duplicate`, seatsLeft stays 2 | | | | |
+| T8 | error | `Ben Ode`, 1 seat, registration closed | `registration_closed`, message "Registration is closed…", seatsLeft 4, list unchanged | | | | |
+| T9 | boundary | `Mira Ito` 2 seats, then `Ben Ode` 3 seats | second `not_enough_seats`, message names 2 seats left, seatsLeft stays 2 | | | | |
 
 ---
 
