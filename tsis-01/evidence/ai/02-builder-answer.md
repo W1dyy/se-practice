@@ -1,4 +1,4 @@
-I built the site in `C:\Users\s8776\AppData\Local\Temp\claude\s\795090957694\scratchpad\tsis\first\site`. I never opened it in a real browser: the browser pane only shows a static snapshot for local files, and I didn't start a local server. So the language switching, the mobile menu, the form and the 320–1920px layouts are untested.
+I built the site in `<scratch>\tsis\first\site`. I never opened it in a real browser: the browser pane only shows a static snapshot for local files, and I didn't start a local server. So the language switching, the mobile menu, the form and the 320–1920px layouts are untested.
 
 What I did check:
 - The three language files each have the same 104 keys.
@@ -7,7 +7,7 @@ What I did check:
 - `node --check js/app.js` passes.
 - The name rule accepts names in Kazakh, Latin with an apostrophe or hyphen, and Chinese. It rejects digits and other symbols.
 
-**Files** (all under `C:\Users\s8776\AppData\Local\Temp\claude\s\795090957694\scratchpad\tsis\first\site\`):
+**Files** (all under `<scratch>\tsis\first\site\`):
 - `index.html`
 - `learning.html`
 - `projects.html`

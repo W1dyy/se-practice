@@ -118,11 +118,11 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | 2026-12-11 | (CP1 commit) | none | baseline, 10 FR, 7 NFR, 7 stories, 8 criteria, backlog, content inventory and privacy decisions, before any code |
-| CP2 Design | 2026-12-11 | (CP2 commit) | none | sitemap, desktop and mobile wireframes (PlantUML salt), use-case and component diagrams, architecture with the language-switching mechanism, two decisions, reuse list |
-| CP3 Prototype | 2026-12-11 | (CP3 commit) | none | the first AI output committed unchanged (e95e06c), the initial prompt in §5.1, the clean-up in §5.2; checked locally with `python -m http.server`; risks seen: the 404 page under deep URLs, a pop-up blocker on the form, InfinityFree's outage |
-| CP4 Quality | | | | |
-| CP5 Launch | | | | |
+| CP1 Requirements | 2026-12-11 | 3b84f55 | none | baseline, 10 FR, 7 NFR, 7 stories, 8 criteria, backlog, content inventory and privacy decisions, before any code |
+| CP2 Design | 2026-12-11 | 326343e | none | sitemap, desktop and mobile wireframes (PlantUML salt), use-case and component diagrams, architecture with the language-switching mechanism, two decisions, reuse list |
+| CP3 Prototype | 2026-12-11 | e95e06c, 45f4363 | none | the first AI output committed unchanged (e95e06c), the initial prompt in §5.1, the clean-up in §5.2; checked locally with `python -m http.server`; risks seen: the 404 page under deep URLs, a pop-up blocker on the form, InfinityFree's outage |
+| CP4 Quality | 2026-12-11 / 12 | dd99d94, 218eb02, da6c505 | none | review fixes (404 base, fallback issue link, security headers, privacy wording, kk wording), refactor of the issue URL into data-issue-url, the debugging fix for the pop-up message, 13 executed tests, the six AI exchanges |
+| CP5 Launch | 2026-12-12 | 6bfce7b (release), report commits after it | none | deployed to InfinityFree through the File Manager after midnight (after the 11 December deadline), deployed checks, the privacy text corrected for the host's __test cookie, screenshots, tag, reflection draft |
 
 ---
 
@@ -241,10 +241,10 @@ is none.
 
 **First usable output, committed unchanged:** e95e06c (`tsis-01: first AI output, unchanged`). A Claude Code builder subagent (claude-opus-5-5) wrote it into a scratch folder, and it was copied into `site/` byte for byte (`diff -r` showed no difference). Its full reply is Exchange 2 in `ai-evidence.md`.
 
-The exact initial prompt:
+The exact initial prompt (only the long local folder path shortened to `<scratch>`):
 
 ```text
-Build the first version of a student's personal website. Write files ONLY inside this folder (create it): C:\Users\s8776\AppData\Local\Temp\claude\s\795090957694\scratchpad\tsis\first\site
+Build the first version of a student's personal website. Write files ONLY inside this folder (create it): <scratch>\tsis\first\site
 Do not touch any other folder, do not run git, do not install anything, do not use the network. When done, reply with the file list and a short note of anything you were unsure about.
 
 REQUIREMENTS (from the report, section 2, CP1):
@@ -301,23 +301,25 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Main menu: Home / Learning / Projects / Contact | navigation | Басты бет / Оқу / Жобалар / Байланыс | Главная / Обучение / Проекты / Контакты | Home / Learning / Projects / Contact |
+| Mobile menu button | button | Мәзір | Меню | Menu |
+| Contact form submit button | button | GitHub issue формасын ашу | Открыть форму GitHub issue | Open GitHub issue form |
+| Empty name error | validation | Атыңызды жазыңыз. | Введите имя. | Please enter your name. |
+| Message length error | validation | Хабарлама 10 бен 1000 таңба аралығында болуы керек. | Сообщение должно содержать от 10 до 1000 символов. | The message must be 10 to 1000 characters long. |
+| Projects page title | metadata | Жобалар — Bakhytzhan Amir | Проекты — Bakhytzhan Amir | Projects — Bakhytzhan Amir |
+| Home meta description | metadata | Bakhytzhan Amir — ҚБТУ студентінің жеке сайты: AI-Driven Software Engineering курсында не үйреніп, не жасап жүргенім. | Личный сайт Bakhytzhan Amir, студента КБТУ: чему я учусь и что создаю на курсе AI-Driven Software Engineering. | Personal website of Bakhytzhan Amir, a KBTU student: what I learn and build in the AI-Driven Software Engineering course. |
+| Home lead sentence | content | Мен ҚБТУ (Қазақстан-Британ техникалық университеті) студентімін, AI-Driven Software Engineering курсында оқимын. | Я студент КБТУ (Казахстанско-Британского технического университета) и прохожу курс AI-Driven Software Engineering. | I am a student at KBTU (Kazakh-British Technical University), taking the course AI-Driven Software Engineering. |
+| Privacy: cookies | content | Сайттың өзі cookie орнатпайды. Тегін InfinityFree хостингі боттарды бұғаттау үшін бір техникалық cookie, __test, қосады. | Сам сайт не устанавливает cookie. Бесплатный хостинг InfinityFree добавляет один технический cookie, __test, чтобы блокировать ботов. | The site itself sets no cookies. The free host InfinityFree adds one technical cookie, __test, to block bots. |
+| 404 heading | content | Бет табылмады | Страница не найдена | Page not found |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | the builder agent wrote kk and ru; the review agent read both (Russian: no error found; Kazakh: two suggestions, one taken); the main session compared the three JSON files key by key (`tests/site_checks.py`: identical keys, no empty values, Kazakh letters present). **The student has not yet reviewed them as a native speaker; that review is still owed** |
+| How the switch keeps the visitor on the same page | the buttons do not navigate: `js/app.js` loads `lang/<code>.json`, replaces the texts in place, sets `?lang=` with `history.replaceState`, and stores the code in localStorage, so later pages open in the same language (observed: Projects → Русский → Contact opened in Russian) |
+| `lang` attribute per language | `<html lang="en">` in the HTML; the script sets `kk`, `ru` or `en`; observed on the deployed site: `lang="kk"` on projects.html?lang=kk, `lang="ru"` on contact.html?lang=ru |
+| UTF-8 and Kazakh letters checked on the deployed site | yes, 2026-12-12: `<meta charset="utf-8">`, the host sends `text/html; charset=UTF-8`, `document.characterSet` is UTF-8, and ә, ғ, қ, ң, ө, ұ, ү, і render correctly (evidence/lang-kk.jpg) |
 
 ---
 
@@ -329,12 +331,14 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-04, FR-01 | T-01, T-12 | PASS |
+| AC-02 | FR-02, FR-03 | T-02 | PASS |
+| AC-03 | NFR-01 | T-04, T-05 | PASS |
+| AC-04 | FR-06 | T-06 | PASS |
+| AC-05 | FR-07 | T-08 | PASS |
+| AC-06 | FR-08 | T-09 | PASS |
+| AC-07 | FR-03 | T-03 | PASS |
+| AC-08 | NFR-03 | T-10 | PASS |
 
 ### 7.2 Executed tests
 
@@ -344,18 +348,21 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | local 1280 px: open index.html, click Learning, Projects, Contact, then the brand link | each page loads; the clicked link has aria-current="page"; the brand returns home | all four pages loaded; aria-current on the current link (read from the DOM: "Контакты" on contact.html) | PASS | local, Chromium-based pane |
+| T-02 | language switching | on projects.html (en) click Қазақша; read h1, nav, title, html lang, meta description | Kazakh everywhere, lang=kk, URL ?lang=kk, Қазақша aria-pressed=true | h1 Жобалар, nav Басты бет / Оқу / Жобалар / Байланыс, title "Жобалар — Bakhytzhan Amir", lang kk, Kazakh description, aria-pressed true | PASS | local |
+| T-03 | language switching | projects.html in kk: click Русский, then Contact in the nav | stay on projects.html?lang=ru with h1 Проекты; Contact opens in Russian | projects.html?lang=ru, h1 Проекты, lang ru; contact.html opened with h1 Контакты, nav in Russian, localStorage lang=ru | PASS | local |
+| T-04 | responsive layout | 375 px: open contact.html and (deployed) learning.html; check scrollWidth, menu button, nav, font size | no horizontal scroll, menu button shown, nav hidden, body 16 px | scrollWidth 375 = width 375 on both; menu button display flex; nav display none; body 16px | PASS | local and deployed, 375×812 emulation |
+| T-05 | responsive layout | 375 px contact.html: tap Мәзір, then press Escape | menu opens with aria-expanded=true and shows four links; Escape closes it | aria-expanded true, Басты бет / Оқу / Жобалар / Байланыс visible; after Escape the list was hidden again | PASS | local, 375×812 |
+| T-06 | links | projects.html: count the cards and read each link | 6 cards, links to pull/11, 12, 13, 14, 18, 19 with target _blank and rel noopener noreferrer | 6 cards with those six hrefs; tests/site_checks.py confirmed rel on every external link; all six PRs exist in W1dyy/se-practice (GitHub API list) | PASS | local + GitHub API |
+| T-07 | links | run tests/site_checks.py; on the deployed site fetch every page, CSS, JS and lang file | 0 broken internal links; every file 200 | site_checks: 265 passed, 0 failed; deployed: all 11 files 200 with the same byte length as the repository | PASS | local script + deployed |
+| T-08 | forms | contact.html in kk: submit the empty form | no tab opens; Kazakh errors under name and message; aria-invalid; focus on name | "Атыңызды жазыңыз." and "Хабарлама жазыңыз.", aria-invalid on name and message, focus moved to name | PASS | local, 375 px |
+| T-09 | forms | contact.html in en: name Әлия-Нұр, topic Feedback, message "Hello, nice site!", submit with Enter | pre-filled GitHub issue URL; status line; nothing stored | issue URL with title [Website] Feedback: Әлия-Нұр and the body; the pane blocked the pop-up, so the fallback link appeared with the same URL (this led to the debugging fix, Exchange 4); no cookie on localhost | PASS | local |
+| T-10 | accessibility | keyboard only on contact.html: Tab from Name to Topic to Message to the submit button, press Enter | every field labelled, focus moves in order, Enter on the button submits | focus moved name → topic → message → submit; Enter submitted the form; every field has a <label for> | PASS | local |
+| T-11 | browser compatibility | repeat T-02 and T-09 in the only available browser engine | works without console errors | works in the Chromium-based Claude desktop pane; Firefox and Safari were not available, so other engines are untested | PASS | Chromium only (limitation) |
+| T-12 | deployed-site | open http://bamirresume.page.gd/portfolio/contact.html; open the deployed pages in kk, ru, en | redirect to HTTPS; texts load from lang/*.json; security headers | redirected to https://…/contact.html?i=1 (the ?i=1 is InfinityFree's anti-bot step); kk and ru pages translated; headers nosniff, DENY, strict-origin-when-cross-origin present | PASS | deployed, 2026-12-12 |
+| T-13 | error handling | open https://bamirresume.page.gd/portfolio/a/b/missing and /portfolio/no-such-page.html | status 404, styled 404 page with a working link home | status 404, styled 404 page (evidence/deployed-404-deep.jpg) with "Back to the home page" → index.html | PASS | deployed |
+
+The test design came from Exchange 3; the cases above are the ones actually executed, renumbered. Not executed: switching language while errors are shown, and Lighthouse or axe (no such tool was available in this environment).
 
 ### 7.3 Automated checks
 
@@ -363,10 +370,32 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| `tests/site_checks.py` (own script) | identical keys and no empty values in kk/ru/en, every data-i18n key exists, every internal link and asset resolves, one h1 per page, charset, title, viewport, rel on external links, img alt, no placeholder text, no student ID or phone | 265 passed, 0 failed |
+| `tests/check_tsis.py` (course checker) | files, report and evidence shape | see §9.3 and `submission.yml` |
+| Deployed fetch check (browser console on the live site) | HTTP status, content type and byte length of all 11 files; 404 behaviour; response headers | all 200 with the repository's lengths; 404 for missing pages; nosniff, DENY, Referrer-Policy set |
+| Lighthouse, W3C validator, axe | not run: not available in this environment | none: a gap to close before the defence |
 
 ```text
-(paste here)
+$ python tests/site_checks.py
+site_checks: 265 passed, 0 failed
+
+Deployed (https://bamirresume.page.gd/portfolio/, 2026-12-12), fetch from the page:
+index.html 200 text/html; charset=UTF-8 5462
+learning.html 200 text/html; charset=UTF-8 4193
+projects.html 200 text/html; charset=UTF-8 8079
+contact.html 200 text/html; charset=UTF-8 8306
+404.html 200 text/html; charset=UTF-8 3746
+css/style.css 200 text/css 13616
+js/app.js 200 application/javascript 11013
+lang/kk.json 200 application/json 6859
+lang/ru.json 200 application/json 6670
+lang/en.json 200 application/json 6548
+robots.txt 200 text/plain; charset=UTF-8 23
+no-such-page.html 404 (custom page)
+a/b/c 404
+headers: x-content-type-options nosniff, x-frame-options DENY, referrer-policy strict-origin-when-cross-origin
+cookies: __test=… (set by InfinityFree, not by the site)
+(The three lang files were re-uploaded afterwards with the corrected cookie text: 6672, 6825 and 6985 bytes.)
 ```
 
 ### 7.4 Manual user test
@@ -375,18 +404,18 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| not done yet | the test with another person (a classmate) has not happened: the work was done by the agent overnight | — | — (the student must run this test with a classmate before the defence; the row stays as "not done") |
 
 ### 7.5 Security and dependability
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | ok | InfinityFree's system-wide certificate for *.page.gd; .htaccess redirects HTTP to HTTPS (T-12) |
+| Input validation | ok | name 2–60 letters/spaces/hyphen/apostrophe, topic from a fixed list, message 10–1000 characters, checked in app.js; values are only put into the issue URL with encodeURIComponent and written to the page with textContent; CSP script-src 'self', form-action 'none' |
+| Secret handling | ok | no server code, no keys, no credentials in the repository; the deploy used the logged-in File Manager, never FTP credentials; checker W2 and W3 pass |
+| Authentication (`none`, or the threat model) | none | nothing private on the site, so no login (README: optional) |
+| Graceful failure | ok | if lang/*.json fails, the English text in the HTML stays; a blocked pop-up still gets a fallback link (T-09); missing pages get the styled 404 even deep in the folder (T-13) |
+| Backup of source files | ok | the source is in Git (branch tsis-01, PR #20, tag tsis-01-release); the host holds only a copy |
 
 ---
 
@@ -409,7 +438,12 @@ The prompt you sent the reviewing agent, exactly. It reviews the code against yo
 security, accessibility and maintainability.
 
 ```text
-(paste here)
+You are a read-only code reviewer. Do not create, modify or delete any file, and run no command that changes anything. Answer in your final reply.
+
+Code: the static personal website in <project>\tsis01\tsis-01\site (index.html, learning.html, projects.html, contact.html, 404.html, css/style.css, js/app.js, lang/kk.json, lang/ru.json, lang/en.json, .htaccess, README.md, AGENTS.md). It is deployed to InfinityFree in the folder /portfolio/ of a domain, over HTTPS.
+Requirements: section 2 of ..\report.md (FR-01..FR-10, NFR-01..NFR-07, acceptance criteria AC-01..AC-08). Read them.
+
+Review the code against (1) the requirements and acceptance criteria, (2) security, (3) accessibility (WCAG 2.1 AA), (4) maintainability, and (5) the correctness of the Kazakh and Russian texts. For each finding give: the area, the file and line, what is wrong and why it matters, a concrete fix, and whether you confirmed it by reading the code or it is a guess. Give 6 to 10 findings, most important first. Do not invent problems; say "no issue found" for an area if that is the truth.
 ```
 
 ### 8.3 Suggestions and decisions
@@ -418,11 +452,14 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | 404.html breaks under deep URLs: add `<base href="/portfolio/">` | accepted | relative paths resolve from the missing URL, so the page lost its CSS and its link home | dd99d94; deployed /portfolio/a/b/missing shows the styled 404 (evidence/deployed-404-deep.jpg) |
+| 2 | a blocked pop-up cannot be detected: always show the issue URL as a real link | accepted | window.open with noopener returns null in every case | dd99d94; T-09: the pane blocked the pop-up and the link appeared with the right URL |
+| 3 | set nosniff, Referrer-Policy and X-Frame-Options in .htaccess | accepted | the meta CSP cannot stop framing; headers are cheap | dd99d94; the deployed response carries all three headers (T-12) |
+| 4 | the notice should say the visitor's name and message become public | accepted | the name goes into the public issue title | dd99d94; contact.notice.public in kk, ru, en |
+| 5 | Kazakh wording: change "Аты 2 мен 60…" and "Жазбас бұрын" | corrected | the name-length message now addresses the visitor ("Атыңыз…"), like its neighbours; "Жазбас бұрын" was kept because it is a normal Kazakh form and the reviewer was unsure | dd99d94; lang/kk.json form.error.nameLength |
+| 6 | hide main or add a blocking head script until the JSON has loaded | rejected | the English text in the HTML is a deliberate fallback (§4.4); hiding main would blank the page if the script or the host fails, which is worse than a short flash | §4.4 decision 1; graceful failure in §7.5 |
+
+Also accepted: finding 6 (logo SVG aria-hidden) and finding 9 as the refactoring of Exchange 5. Left as limitations: finding 2 (a failed language load is silent), finding 7 (Learning topics have no separate one-line descriptions, so FR-05 is only partly met) and the rest of finding 9 (header and footer repeated in five files).
 
 ---
 
@@ -432,12 +469,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | https://bamirresume.page.gd/portfolio/ |
+| Final commit | 6bfce7b (the source on the host; later commits change only the report and evidence) |
+| Release tag | tsis-01-release (on 6bfce7b) |
+| Launch date | 2026-12-12, about 01:00 Almaty, after the 11 December 23:59 deadline |
+| Hosting limitations | free InfinityFree: no outgoing mail (hence the GitHub-issue form); an anti-bot step that adds `?i=1` and a `__test` cookie (the privacy text says so); the planned subdomain w1dyy-portfolio.free.nf could not be added during the 11 December outage, so the site lives in /portfolio/ of the student's existing free subdomain; no file upload in the pane, so every file was typed into the File Manager editor and checked by byte length |
+| Known limitations | Learning topics have no separate one-line descriptions (FR-05 partly met); a failed language load falls back to English silently; the HTML's English fallback still says "no cookies" in the footer when JavaScript is off (the JSON texts, which JavaScript shows, are correct); the 404 page's skip link jumps to index.html because of the base element; only a Chromium engine was tested; no Lighthouse/axe/W3C run; no test with another person yet; translations not yet reviewed by the student |
 
 ### 9.2 Checks on the deployed site
 
@@ -445,11 +482,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | PASS | kk on projects.html, ru on contact.html, en on index and learning; lang attribute, title and Kazakh letters correct (evidence/lang-*.jpg) |
+| Every navigation path | PASS | all four pages and 404 return 200 with the repository's byte lengths; nav links and the brand link work |
+| Every asset (images, fonts, styles) | PASS | css/style.css, js/app.js and lang/*.json 200 with correct content types; no images or web fonts are used |
+| Every form | PASS | the contact form on the deployed site shows the Russian and Kazakh labels and validation texts; the valid submit was tested locally with the same files (T-09) |
+| Mobile layout | PASS | learning.html at 375 px: scrollWidth 375, menu button shown, nav folded (evidence/launch-mobile.jpg) |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
@@ -457,7 +494,8 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| L1 | the assistant (Claude Code) is not a free plan; nothing was bought for this TSIS, but writing "free" would be false |
+| L11 (passes, but read this) | the checker counts the §7.4 row, yet that row says the test with another person has **not** been done |
 
 ---
 
@@ -471,3 +509,12 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
      lang/kk.json, ru.json and en.json made ..." -->
 
 <!-- Write your reflection below this line -->
+*Draft written by the Claude Code agent at the student's request. The README requires the reflection to be in the student's own words, without the assistant: the student must rewrite it, or this section scores Not met.*
+
+The first prompt already carried the requirements, the six pull request numbers and a strict list of facts the site may state. That made the first output, commit e95e06c, close to usable: three JSON files with the same 104 keys, a form that checks its fields, and a layout that held at 375 pixels. Most of what changed afterwards came from checks rather than from new ideas. The local test of the contact form showed that the browser blocked the new tab while the page still said a tab had opened. The debugging exchange traced this to window.open returning null whenever noopener is set, so the message was rewritten in all three languages to stay true either way, and a fallback link was added. The agentic review found that the 404 page would lose its styles on a deep address. A base element fixed it, and the deployed site now shows the styled page for /portfolio/a/b/missing.
+
+Deployment taught the most. The planned subdomain could not be created during InfinityFree's outage, and the form that adds a domain is protected by a captcha. The site therefore went into a folder of an existing free subdomain. The browser pane cannot upload files, so every file was typed into the File Manager editor, and each one was checked by comparing its byte length with the repository. One save looked successful but was not, until the request was checked. The live site also revealed something that no local test could: the host sets its own __test cookie. The privacy text had promised no cookies at all, so it was corrected in Kazakh, Russian and English, and the report says why.
+
+What was verified: every file on the host matches the repository, HTTP redirects to HTTPS, the security headers arrive, Kazakh letters render in UTF-8, the language choice survives navigation, and the mobile menu works. What was not verified: other browser engines, Lighthouse and axe scores, a test with another person, and a native speaker's reading of the Kazakh and Russian texts. The launch also came about an hour after the deadline.
+
+The remaining limitations are listed in section 9.1. The most visible are the Learning page, whose topics still lack a one-line description each, and the silent fallback to English when a language file fails. The next improvement is to add those descriptions in all three languages, show a short notice when a language cannot load, and run Lighthouse and a classmate test on the public address before the defence.
