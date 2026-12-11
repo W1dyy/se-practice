@@ -1,0 +1,10 @@
+diff --git a/sis-06/code/validation.js b/sis-06/code/validation.js
+index d947f16..5919690 100644
+--- a/sis-06/code/validation.js
++++ b/sis-06/code/validation.js
+@@ -5,3 +5,4 @@ export const MIN_SEATS = 1;
+ export const MAX_SEATS = 4;
+-const NAME_RE = /^[\p{L}][\p{L} '\-]*[\p{L}]$/u;
++// Finding 1: letters may carry combining marks (\p{M}), and both ' and ’ count as apostrophes.
++const NAME_RE = /^\p{L}[\p{L}\p{M} '’\-]*[\p{L}\p{M}]$/u;
+ 

@@ -1,0 +1,15 @@
+Manual run on the code-based page (python -m http.server, http://localhost:8016, 1280 px), fresh page, 4 of 30 seats free.
+case | status | reasonCode | message | seatsLeft | reservations in the list
+T3 | rejected | invalid_seats | Choose 1 to 4 seats. | left 4 | list 8
+T4 | rejected | invalid_seats | Choose 1 to 4 seats. | left 4 | list 8
+T5 (<script>alert(1)</script>) | rejected | invalid_name | Enter your name: 2 to 40 letters. | left 4 | list 8
+T5 (empty name) | rejected | invalid_name | Enter your name: 2 to 40 letters. | left 4 | list 8
+T6 (abc) | rejected | invalid_seats | Choose 1 to 4 seats. | left 4 | list 8
+T6 (1.5) | rejected | invalid_seats | Choose 1 to 4 seats. | left 4 | list 8
+T8 (closed) | rejected | registration_closed | Registration is closed. No seats were reserved. | left 4 | list 8
+T1 | confirmed | confirmed | Confirmed: 2 seats for Mira Ito. 2 left. | left 2 | list 9
+T7 (  mira   ito ) | rejected | duplicate | mira ito already has a reservation. | left 2 | list 9
+T9 (Ben Ode, 3) | rejected | not_enough_seats | Only 2 seats are left. Choose 2 or fewer. | left 2 | list 9
+script elements in main: 0
+after a reload:
+T2 | confirmed | confirmed | Confirmed: 4 seats for Mira Ito. 0 left. | left 0
