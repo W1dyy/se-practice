@@ -1,0 +1,17 @@
+BEFORE (baseline 4c4741f)
+﻿C1 | false | invalid_time | The duration must be greater than zero minutes.
+C2 | true | available | Room A-101 is available for 11:30–13:30 (120 minutes).
+C3 | false | too_long | Room A-101 is not available: 121 minutes is longer than the 120-minute maximum.
+C4 | false | overlap | Room A-101 is not available: 10:30–11:30 overlaps existing booking B1 (10:00–11:00).
+C5 | false | room_blocked | Room A-101 is not available: the room is blocked.
+C6 | true | available | Room A-101 is available for 13:00–14:00 (60 minutes).
+C7 | bookings: B1 600-660, B2 840-900
+
+AFTER (fix/duration-feedback 4905ebf)
+﻿C1 | false | invalid_time | The duration must be greater than zero minutes.
+C2 | true | available | Room A-101 is available for 11:30–13:30 (120 minutes).
+C3 | false | too_long | 121 minutes is too long: a booking in Room A-101 can last at most 120 minutes. Choose 120 minutes or less, or split it into two bookings.
+C4 | false | overlap | Room A-101 is not available: 10:30–11:30 overlaps existing booking B1 (10:00–11:00).
+C5 | false | room_blocked | Room A-101 is not available: the room is blocked.
+C6 | true | available | Room A-101 is available for 13:00–14:00 (60 minutes).
+C7 | bookings: B1 600-660, B2 840-900
