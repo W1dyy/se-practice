@@ -1,0 +1,25 @@
+﻿True
+True
+Tests | T1 | expected=confirmed | reasonCode=confirmed | seatsLeft=2 | Confirmed: 2 seats for Mira Ito. 2 left. | matches=yes
+Tests | T2 | expected=confirmed | reasonCode=confirmed | seatsLeft=0 | Confirmed: 4 seats for Mira Ito. 0 left. | matches=yes
+Tests | T3 | expected=invalid_seats | reasonCode=invalid_seats | seatsLeft=4 | Choose 1 to 4 seats. | matches=yes
+Tests | T4 | expected=invalid_seats | reasonCode=invalid_seats | seatsLeft=4 | Choose 1 to 4 seats. | matches=yes
+Tests | T5 | expected=invalid_name | reasonCode=invalid_name | seatsLeft=4 | Enter your name: 2 to 40 letters. | matches=yes
+Tests | T6 | expected=invalid_seats | reasonCode=invalid_seats | seatsLeft=4 | Choose 1 to 4 seats. | matches=yes
+Tests | T7 | expected=duplicate | reasonCode=duplicate | seatsLeft=2 | mira ito already has a reservation. | matches=yes
+Tests | T8 | expected=registration_closed | reasonCode=registration_closed | seatsLeft=4 | Registration is closed. No seats were reserved. | matches=yes
+Tests | T9 | expected=not_enough_seats | reasonCode=not_enough_seats | seatsLeft=2 | Only 2 seats are left. Choose 2 or fewer. | matches=yes
+Form | T1 | name=[Mira Ito] seats=[2] open=yes earlier=[,0] | confirmed | confirmed | Confirmed: 2 seats for Mira Ito. 2 left. | left 2
+Form | T2 | name=[Mira Ito] seats=[4] open=yes earlier=[,0] | confirmed | confirmed | Confirmed: 4 seats for Mira Ito. 0 left. | left 0
+Form | T3 | name=[Mira Ito] seats=[5] open=yes earlier=[,0] | rejected | invalid_seats | Choose 1 to 4 seats. | left 4
+Form | T4 | name=[Mira Ito] seats=[0] open=yes earlier=[,0] | rejected | invalid_seats | Choose 1 to 4 seats. | left 4
+Form | T5 | name=['<script>alert(1)</script>] seats=[1] open=yes earlier=[,0] | rejected | invalid_name | Enter your name: 2 to 40 letters. | left 4
+Form | T5 empty | name=[] seats=[1] open=yes earlier=[,0] | rejected | invalid_name | Enter your name: 2 to 40 letters. | left 4
+Form | T6 | name=[Mira Ito] seats=[abc] open=yes earlier=[,0] | rejected | invalid_seats | Choose 1 to 4 seats. | left 4
+Form | T6 1.5 | name=[Mira Ito] seats=[1.5] open=yes earlier=[,0] | rejected | invalid_seats | Choose 1 to 4 seats. | left 4
+Form | T7 | name=[  mira   ito ] seats=[1] open=yes earlier=[Mira Ito,2] | rejected | duplicate | mira ito already has a reservation. | left 2
+Form | T8 | name=[Ben Ode] seats=[1] open=no earlier=[,0] | rejected | registration_closed | Registration is closed. No seats were reserved. | left 4
+Form | T9 | name=[Ben Ode] seats=[3] open=yes earlier=[Mira Ito,2] | rejected | not_enough_seats | Only 2 seats are left. Choose 2 or fewer. | left 2
+Form | edge -Mira | name=[-Mira] seats=[1] open=yes earlier=[,0] | confirmed | confirmed | Confirmed: 1 seat for -Mira. 3 left. | left 3
+Form | edge 2e0 | name=[Mira Ito] seats=[2e0] open=yes earlier=[,0] | confirmed | confirmed | Confirmed: 2 seats for Mira Ito. 2 left. | left 2
+Reservations after: Alex Rivers 4, Dana Moss 3, Kai Lund 4, Lena Park 2, Omar Field 4, Sara Vale 3, Tom Reed 4, Yuki Stone 2
