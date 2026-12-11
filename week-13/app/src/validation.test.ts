@@ -67,7 +67,7 @@ describe('Week 12 contract cases', () => {
   test('T5 SC2: 11:30 + 121 min is too_long', () => {
     const r = check(form('11:30', '121'));
     expect(r).toMatchObject({ isAvailable: false, reasonCode: 'too_long' });
-    expect(r.message).toContain('120-minute maximum');
+    expect(r.message).toContain('at most 120 minutes');
   });
 
   test('T6 SC1: 08:00 + 30 min at current time 09:00 is past_time', () => {
