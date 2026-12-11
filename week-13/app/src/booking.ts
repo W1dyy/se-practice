@@ -111,7 +111,7 @@ export function checkAvailability(request: BookingRequest, room: Pick<Room, 'nam
       message = `${room.name} is not available: the start ${formatMinutes(request.start)} is not after the current time ${formatMinutes(request.now)}.`;
       break;
     case 'too_long':
-      message = `${room.name} is not available: ${minutes} minutes is longer than the 120-minute maximum.`;
+      message = `${minutes} minutes is too long: a booking in ${room.name} can last at most 120 minutes. Choose 120 minutes or less, or split it into two bookings.`;
       break;
     case 'room_blocked':
       message = `${room.name} is not available: the room is blocked.`;
