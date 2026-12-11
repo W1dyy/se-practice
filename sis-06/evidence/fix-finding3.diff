@@ -1,0 +1,13 @@
+diff --git a/sis-06/code/validation.js b/sis-06/code/validation.js
+index 727f316..d947f16 100644
+--- a/sis-06/code/validation.js
++++ b/sis-06/code/validation.js
+@@ -10,6 +10,8 @@ export function normalizeName(raw) {
+ }
+ 
+ export function validateRequest(form) {
++  // Finding 3: a missing or malformed form is rejected like an empty one instead of throwing.
++  form = form && typeof form === 'object' ? form : {};
+   const name = normalizeName(form.name);
+   if (name.length < 2 || name.length > 40 || !NAME_RE.test(name)) {
+     return { ok: false, reasonCode: 'invalid_name' };
