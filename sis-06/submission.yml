@@ -50,14 +50,9 @@ checker:                        # from your LAST run of python tests/check_sis.p
   known_fails: []               # every check still FAIL or ERROR, as in report.md 11.3, e.g. [E2]
 
 review_findings:
-  # Three or more. One line each, and each one names what it is about: a test case (T1...),
-  # an acceptance criterion (AC1-AC6), a finding (finding 1...), or a file.
-  # Worthless:        "The AI found some issues that were not real"
-  # Worth everything: "finding 1: code/validate.js accepted seats=2.5; T5 failed before the fix - confirmed"
-  -
-  -
-  -
-
+  - "finding 1 (confirmed, fixed): the name pattern refused valid names with a typographic apostrophe or combining accents"
+  - "finding 3 (confirmed, fixed): reserve() threw on a missing form instead of rejecting it"
+  - "finding 2 (confirmed, open): any visitor can tick the organiser checkbox and reopen registration"
 honesty:
   tests_written_first: yes   # yes | no   section 5 was written before either version was built
   review_was_read_only: yes   # yes | no   the Task 5 review modified nothing
