@@ -1,0 +1,24 @@
+@startuml use-case
+' Behaviour: what a visitor can do on the site
+left to right direction
+actor Visitor
+actor "Student (owner)" as Owner
+rectangle "Personal website (static, InfinityFree)" {
+  usecase "Read Home, Learning, Projects" as UC1
+  usecase "Switch language (kk / ru / en)\nand stay on the same page" as UC2
+  usecase "Open a project's pull request on GitHub" as UC3
+  usecase "Fill the contact form" as UC4
+  usecase "See validation errors\nin the current language" as UC5
+  usecase "Open a pre-filled GitHub issue" as UC6
+  usecase "Read the privacy statement" as UC7
+  usecase "Deploy a release\n(File Manager upload)" as UC8
+}
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+Visitor --> UC7
+UC4 ..> UC5 : <<include>>
+UC4 ..> UC6 : <<extend>>\nvalid input
+Owner --> UC8
+@enduml

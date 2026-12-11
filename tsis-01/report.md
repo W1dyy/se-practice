@@ -119,7 +119,7 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | (CP1 commit) | none | baseline, 10 FR, 7 NFR, 7 stories, 8 criteria, backlog, content inventory and privacy decisions, before any code |
-| CP2 Design | | | | |
+| CP2 Design | 2026-12-11 | (CP2 commit) | none | sitemap, desktop and mobile wireframes (PlantUML salt), use-case and component diagrams, architecture with the language-switching mechanism, two decisions, reuse list |
 | CP3 Prototype | | | | |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
@@ -184,29 +184,35 @@ Two ways, and neither publishes a phone number or e-mail address: a link to the 
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+bamirresume.page.gd/portfolio/          (every page: header, language switch, footer with privacy note)
+├── index.html       Home      – name, KBTU student, the course, links to the other pages
+├── learning.html    Learning  – the course and the topics learned, one line each
+├── projects.html    Projects  – six course assignments: what each did, stack, pull request link
+├── contact.html     Contact   – GitHub link, contact form (opens a GitHub issue), full privacy statement
+└── 404.html         Not found – three languages, link back home
+Language: ?lang=kk|ru|en on any page, remembered in localStorage; default en
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | `design/wireframe-desktop.puml` (PlantUML salt) |
+| Mobile | `design/wireframe-mobile.puml` (PlantUML salt) |
 
 ### 4.2 Diagrams
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | use-case | `design/use-case.puml` |
+| Structure | component | `design/components.puml` |
 
 ### 4.3 Architecture
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | five static HTML pages that share one header, one footer, one CSS file (`css/style.css`) and one script (`js/app.js`); each text element carries a `data-i18n` key |
+| Navigation | a header nav with four links on every page; the current page is marked with `aria-current="page"`; below 720 px a menu button toggles the nav (`aria-expanded`) |
+| Language switching | three buttons (Қазақша, Русский, English). `js/app.js` loads `lang/<code>.json` and replaces the text of every `data-i18n` element, the `<title>`, the meta description and `<html lang>`. The choice goes into localStorage and the `?lang=` query, so the same page reloads in the new language and later pages keep it |
+| Storage | none on a server: no database, no PHP. Only the visitor's language code in localStorage. The form's text goes into a GitHub issue URL that the visitor chooses to send |
 
 ### 4.4 Design decisions
 
@@ -214,8 +220,8 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | texts in three JSON files, applied by a small script | three folders of static pages (/kk/, /ru/, /en/) | one place per language, so a fact is changed once and the structure cannot drift between languages; but the page needs JavaScript, and the first paint is English until the JSON loads (mitigated: English is in the HTML as the fallback) |
+| 2 | the contact form opens a pre-filled GitHub issue | a PHP mail form on InfinityFree, or a third-party form service | free InfinityFree blocks outgoing mail, and a form service needs an account and stores visitors' data elsewhere; but the visitor needs a GitHub account, and the message is public (said on the form) |
 
 ### 4.5 Reused components
 
@@ -224,7 +230,8 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| none | no template, CSS framework, icon set, web font or library: the CSS, the inline SVG logo and the script were written in this TSIS; fonts are the visitor's system fonts | n/a |
+| PlantUML (tool only, not shipped) | to write the diagrams in `design/` | GPL; nothing from it is in `site/` |
 
 ---
 

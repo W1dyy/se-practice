@@ -1,0 +1,28 @@
+@startuml components
+' Structure: the files of site/ and how they depend on each other
+package "Browser" {
+  component "index.html\nlearning.html\nprojects.html\ncontact.html\n404.html" as Pages
+  component "css/style.css" as CSS
+  component "js/app.js\n(i18n, menu, form)" as App
+  database "localStorage\nkey: lang" as LS
+}
+package "site/lang" {
+  component "kk.json" as KK
+  component "ru.json" as RU
+  component "en.json" as EN
+}
+cloud "GitHub" {
+  component "W1dyy/se-practice\n(pull requests, issues/new)" as GH
+}
+node "InfinityFree\nbamirresume.page.gd/portfolio/\n(HTTPS, static files)" as Host
+
+Pages --> CSS : <link>
+Pages --> App : <script defer>
+App --> KK : fetch()
+App --> RU : fetch()
+App --> EN : fetch()
+App --> LS : read / write language
+App ..> GH : opens issues/new\n(pre-filled, new tab)
+Pages ..> GH : project links
+Host --> Pages : serves
+@enduml
