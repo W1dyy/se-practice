@@ -120,7 +120,7 @@ is optional: a question you asked me, and the answer, if any.
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | (CP1 commit) | none | baseline, 10 FR, 7 NFR, 7 stories, 8 criteria, backlog, content inventory and privacy decisions, before any code |
 | CP2 Design | 2026-12-11 | (CP2 commit) | none | sitemap, desktop and mobile wireframes (PlantUML salt), use-case and component diagrams, architecture with the language-switching mechanism, two decisions, reuse list |
-| CP3 Prototype | | | | |
+| CP3 Prototype | 2026-12-11 | (CP3 commit) | none | the first AI output committed unchanged (e95e06c), the initial prompt in §5.1, the clean-up in §5.2; checked locally with `python -m http.server`; risks seen: the 404 page under deep URLs, a pop-up blocker on the form, InfinityFree's outage |
 | CP4 Quality | | | | |
 | CP5 Launch | | | | |
 
@@ -239,12 +239,42 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** e95e06c (`tsis-01: first AI output, unchanged`). A Claude Code builder subagent (claude-opus-5-5) wrote it into a scratch folder, and it was copied into `site/` byte for byte (`diff -r` showed no difference). Its full reply is Exchange 2 in `ai-evidence.md`.
 
 The exact initial prompt:
 
 ```text
-(paste here)
+Build the first version of a student's personal website. Write files ONLY inside this folder (create it): C:\Users\s8776\AppData\Local\Temp\claude\s\795090957694\scratchpad\tsis\first\site
+Do not touch any other folder, do not run git, do not install anything, do not use the network. When done, reply with the file list and a short note of anything you were unsure about.
+
+REQUIREMENTS (from the report, section 2, CP1):
+- Static site: HTML5 + ONE css file (css/style.css) + ONE script (js/app.js). No framework, no CDN, no web fonts, no build step. Hosted on InfinityFree (static, Apache) in the folder /portfolio/ of a domain, so use RELATIVE links only.
+- Pages: index.html (Home), learning.html (Learning), projects.html (Projects), contact.html (Contact), 404.html. Each page: <meta charset="utf-8">, viewport meta, a <title> and meta description, header with a text logo "BA" (inline SVG with title) and the name, nav to the four pages (aria-current="page" on the current one), a language switch with three buttons Қазақша / Русский / English, <main> with exactly one h1, and a footer with a one-line privacy note and a link to https://github.com/W1dyy.
+- Three languages: Kazakh (kk), Russian (ru), English (en). ALL visible texts, the <title>, the meta description, button labels, form labels, validation messages and the 404 text live in lang/kk.json, lang/ru.json, lang/en.json with IDENTICAL keys. HTML elements carry data-i18n="key" (and data-i18n-attr for placeholder/aria-label where needed). The English text is also written directly in the HTML as the fallback.
+- js/app.js: pick the language from ?lang= in the URL, else localStorage "lang", else "en"; fetch lang/<code>.json; replace texts; set document.documentElement.lang, document.title and the meta description; mark the active language button (aria-pressed). Clicking a language button saves it to localStorage and updates the ?lang= query with history.replaceState WITHOUT leaving the page; internal nav links keep working because the choice is in localStorage. If fetch fails, keep the English fallback silently.
+- Mobile: below 720px the nav collapses behind a "Menu" button with aria-expanded and aria-controls. No horizontal scroll from 320px to 1920px. Body text 16px or more.
+- Accessibility: a skip link to main, visible focus (2px outline), labels for every form field, contrast at least 4.5:1, animations only under prefers-reduced-motion: no-preference.
+- Contact form (contact.html): fields name (required, 2-60 chars, letters, spaces, hyphen, apostrophe in any alphabet), topic (select: question / feedback / collaboration), message (required, 10-1000 chars). Validate on submit in JS (novalidate on the form), show the error next to each field in the current language (aria-describedby, aria-invalid), focus the first invalid field. On valid input, open in a new tab https://github.com/W1dyy/se-practice/issues/new with title "[Website] <topic>: <name>" and body = the message, all URL-encoded, and show a status line saying a GitHub issue form was opened and nothing was stored on this site. The form must say, before submitting, that GitHub issues are public so no personal data should be included, and that a GitHub account is needed.
+- Privacy statement (full text on contact.html, short in every footer): no cookies, no analytics or trackers, only the language choice is saved in your browser's localStorage, no personal data collected; messages go to GitHub only if you send them.
+- 404.html with a link back to index.html, also translated. Add a .htaccess with "ErrorDocument 404 /portfolio/404.html" and rules to force HTTPS.
+- No external requests except links to github.com. External links: target="_blank" rel="noopener noreferrer".
+
+CONTENT (truthful, minimal; do NOT invent anything else: no hobbies, no hometown, no high school, no skills levels, no awards, no photos, no e-mail, no phone):
+- Name: Bakhytzhan Amir. Student at KBTU (Kazakh-British Technical University). Course: AI-Driven Software Engineering (Fall 2026). GitHub: W1dyy.
+- Learning page: topics from the course assignments, one line each: requirements engineering; testing AI-generated code; fixing and improving a buggy codebase; risk review and refactoring; agentic code review (an AI agent reviews, a human verifies); code-based versus low-code builds of the same feature; team workflow on GitHub (issues, branches, pull requests, review, merge gate); security assessment (threat model, SAST, DAST, SCA).
+- Projects page, six cards, each with title, one-line description, stack, and a link "View pull request" to https://github.com/W1dyy/se-practice/pull/<n>:
+  #11 SIS 04 — Room catalog and refactoring: a room catalog feature and refactoring of the room-booking code. Stack: TypeScript.
+  #12 Week 11 — Explain availability and agentic review: availability results explained with reason codes and messages, reviewed by an AI agent. Stack: React, TypeScript, Vitest.
+  #13 Week 12 — Code-based vs low-code: the same booking feature in React/TypeScript and in a spreadsheet, compared. Stack: React, TypeScript, Excel.
+  #14 SIS 05 — Repository customization and risk governance: instruction files for coding agents and a risk register for the repository. Stack: Markdown, Git.
+  #18 Week 13 — Team workflow: two issues, a branch, a pull request with review and a merge gate, and a regression test for 121-minute bookings. Stack: React, TypeScript, Vitest, GitHub.
+  #19 SIS 06 — Club Seats, code vs low-code: a seat-reservation feature in plain JavaScript and in Excel, with an agentic code review and a security assessment. Stack: JavaScript, Node test runner, Excel.
+  Add one sentence on the page: these are course assignments built with the AI assistance the course allows (level D), each disclosed in its pull request.
+- Home: h1 = the name; lead: student at KBTU, taking AI-Driven Software Engineering; this site shows what I learn and build in the course; links to Learning, Projects, Contact.
+
+DESIGN (from the wireframes, CP2): a "blueprint" look of your own: dark navy background with a faint grid, off-white text, one amber accent; cards with thin dashed borders like engineering drawings; header sticky; content max-width about 1100px; three-column cards on desktop, one column on mobile. Make it original, not a known template.
+
+Write correct, natural Kazakh (with ә, ғ, қ, ң, ө, ұ, ү, һ, і) and Russian. Also write site/README.md (what it is, how to run locally with `python -m http.server`, how to deploy by uploading the files to htdocs/portfolio/ in the InfinityFree File Manager, licences: all own work) and site/AGENTS.md (scope, commands, conventions such as data-i18n keys and identical JSON keys, acceptance criteria AC-01..AC-08 summarised).
 ```
 
 ### 5.2 Clean-up of the generated code
@@ -254,11 +284,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | read every file and ran `tests/site_checks.py` (every `data-i18n` key used, every link resolves). Kept on purpose: the hidden `.i18n-strings` block in contact.html (the script's English fallback for form messages). Nothing unused was found |
+| Placeholder text | grep for lorem, ipsum, John Doe, TODO, XXX in `site/`: none found. Removed one generated promise that the page did not keep: the Home card said the Learning topics come "one line each" (kk, ru, en) |
+| Fabricated claims | checked every sentence about the student against §3.2: only name, KBTU, the course, Fall 2026, GitHub W1dyy and the six PR titles. No skills, awards or hobbies were invented. Each project card was compared with its pull request title; the Projects page says the AI assistance the course allows |
+| Exposed secrets | grep for key-like strings, `.env`, passwords and tokens, and the course checker's W2 and W3: none. The site has no server code and no keys |
+| Unnecessary packages | none: no package.json, no CDN, no framework, no web font; the only external URLs are links to github.com |
 
 ---
 
@@ -368,10 +398,10 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | the builder prompt (report §5.1) repeats FR-01–FR-10, the NFR limits (720 px breakpoint, 16 px text, 4.5:1 contrast, HTTPS, no trackers) and the AC summary; the planning and review agents were pointed at `report.md` §2–§3 itself |
+| Repository map | the builder got the exact file list to produce (index, learning, projects, contact, 404, css/style.css, js/app.js, lang/*.json, .htaccess, README, AGENTS); the reviewer got the path of `site/` and the list of its files |
+| Constraints | InfinityFree static hosting in `/portfolio/` (relative links only), no framework, CDN or web fonts, no network, no git, write only inside one folder; content limited to the facts the student allowed, with "do NOT invent" spelled out |
+| Relevant files | the six pull request numbers and titles, taken from the GitHub API, so the project cards could not be invented; the wireframes' layout as words; for the review, `report.md` §2.3 (acceptance criteria) as the yardstick |
 
 ### 8.2 The agentic review
 
