@@ -88,7 +88,7 @@ RUN  v3.2.4 .../se-practice/week-13/app
 ### 3.2 The board
 
 <!-- What evidence/issues.png shows: the board or the list, and where each issue is. Write below this line -->
-`evidence/issues.png` shows the repository's open issues list, with labels visible: #15 "Improve feedback for invalid duration > 120" (enhancement) and #16 "Add a regression test for 121 minutes" (test). Both are open and assigned to W1dyy. No project board was made; the README allows the list instead.
+`evidence/issues.jpg` shows the repository's open issues list, with labels visible: #15 "Improve feedback for invalid duration > 120" (enhancement) and #16 "Add a regression test for 121 minutes" (test). Both are open and assigned to W1dyy. No project board was made; the README allows the list instead.
 
 ---
 
@@ -233,7 +233,7 @@ Copy each comment as written. **Changed:** what you changed in reply, or `no` an
 **Decision:** approve / request changes / reject
 
 <!-- The reviewer's justification, as written on the PR. Write below this line -->
-**Pending.** yrysbekshadi was invited as a collaborator and requested as the reviewer of PR #17, but has not reviewed it yet. The rows above stay empty until real comments exist: none are invented. L7 is a known fail (§9.5).
+**Pending.** yrysbekshadi was invited as a collaborator on 2026-12-11. GitHub offers them as a reviewer of PR #17 only after they accept the invitation, and they have not reviewed it yet. The rows above stay empty until real comments exist: none are invented. L7 is a known fail (§9.5).
 
 ### 7.2 The review I gave
 
@@ -453,6 +453,7 @@ Corrections to the answer above. (1) It cuts the branch from the default branch 
 
 ```text
 $ git log --oneline --graph -n 12 week-13
+* 8668dce week-13: lab report and AI usage (issue and PR numbers to confirm)
 * bfcbaee week-13: AI review and agent-task answers
 * 04d3e2f week-13: before/after evidence, C1-C7 runs and fix.diff
 * 4c4741f week-13: baseline with README and .gitignore
@@ -470,7 +471,7 @@ $ git log --oneline --graph -n 12 week-13
 | Branch | fix/duration-feedback |
 | Commit IDs | 9ed82c1, 4905ebf |
 | Pull request | #17 https://github.com/W1dyy/se-practice/pull/17 |
-| Reviewer | yrysbekshadi (requested; review pending) |
+| Reviewer | yrysbekshadi (invited as a collaborator; review pending) |
 | Test result | 108/108 passed; C1–C7 PASS |
 | Final merge status | NO MERGE: the PR stays open until a human approves |
 
@@ -482,6 +483,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 | --- | --- |
 | L7 | the classmate review of my PR has not happened yet; no comments are invented |
 | L8 | reviewing the classmate's PR is the student's own task and has not been done yet |
+| L4 | `src/cases.test.ts` is on fix/duration-feedback only: with NO MERGE it is not yet in week-13/app, where the checker looks |
 
 ---
 
