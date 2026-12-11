@@ -1,0 +1,38 @@
+diff --git a/tsis-01/site/contact.html b/tsis-01/site/contact.html
+index cbc3062..276ee4a 100644
+--- a/tsis-01/site/contact.html
++++ b/tsis-01/site/contact.html
+@@ -63,7 +63,7 @@
+           </ul>
+         </section>
+ 
+-        <form id="contact-form" class="form" novalidate>
++        <form id="contact-form" class="form" data-issue-url="https://github.com/W1dyy/se-practice/issues/new" novalidate>
+           <div class="field">
+             <label for="name"><span data-i18n="form.name">Your name</span> <span class="req" data-i18n="form.requiredMark">(required)</span></label>
+             <p id="name-hint" class="hint" data-i18n="form.nameHint">2–60 characters: letters, spaces, hyphens and apostrophes.</p>
+diff --git a/tsis-01/site/js/app.js b/tsis-01/site/js/app.js
+index ecf54ff..22a7ca6 100644
+--- a/tsis-01/site/js/app.js
++++ b/tsis-01/site/js/app.js
+@@ -9,7 +9,6 @@
+   var SUPPORTED = ['kk', 'ru', 'en'];
+   var DEFAULT_LANG = 'en';
+   var STORAGE_KEY = 'lang';
+-  var ISSUE_URL = 'https://github.com/W1dyy/se-practice/issues/new';
+   var TOPICS = ['question', 'feedback', 'collaboration'];
+ 
+   var root = document.documentElement;
+@@ -315,7 +314,11 @@
+       var title = '[Website] ' + topicLabel + ': ' + name;
+       var body = messageField.value.trim();
+ 
+-      var url = ISSUE_URL +
++      // The issue URL lives in the markup: data-issue-url on the form. Missing: open nothing.
++      var issueUrl = form.getAttribute('data-issue-url');
++      if (!issueUrl) return;
++
++      var url = issueUrl +
+         '?title=' + encodeURIComponent(title) +
+         '&body=' + encodeURIComponent(body);
+ 

@@ -9,7 +9,6 @@
   var SUPPORTED = ['kk', 'ru', 'en'];
   var DEFAULT_LANG = 'en';
   var STORAGE_KEY = 'lang';
-  var ISSUE_URL = 'https://github.com/W1dyy/se-practice/issues/new';
   var TOPICS = ['question', 'feedback', 'collaboration'];
 
   var root = document.documentElement;
@@ -315,7 +314,11 @@
       var title = '[Website] ' + topicLabel + ': ' + name;
       var body = messageField.value.trim();
 
-      var url = ISSUE_URL +
+      // The issue URL lives in the markup: data-issue-url on the form. Missing: open nothing.
+      var issueUrl = form.getAttribute('data-issue-url');
+      if (!issueUrl) return;
+
+      var url = issueUrl +
         '?title=' + encodeURIComponent(title) +
         '&body=' + encodeURIComponent(body);
 
