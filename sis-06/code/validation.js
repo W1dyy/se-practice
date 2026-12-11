@@ -3,7 +3,8 @@
 
 export const MIN_SEATS = 1;
 export const MAX_SEATS = 4;
-const NAME_RE = /^[\p{L}][\p{L} '\-]*[\p{L}]$/u;
+// Finding 1: letters may carry combining marks (\p{M}), and both ' and ’ count as apostrophes.
+const NAME_RE = /^\p{L}[\p{L}\p{M} '’\-]*[\p{L}\p{M}]$/u;
 
 export function normalizeName(raw) {
   return String(raw ?? '').trim().replace(/\s+/g, ' ');
