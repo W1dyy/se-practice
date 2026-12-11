@@ -80,3 +80,16 @@ test('reserve never changes the event it was given', () => {
   assert.equal(JSON.stringify(event), before);
   assert.equal(seatsLeft(event), 4);
 });
+
+test('finding 3: malformed input returns a rejected result instead of throwing', () => {
+  const r = reserve(fresh(), null);
+  assert.equal(r.status, 'rejected');
+  assert.equal(r.reasonCode, 'invalid_name');
+  unchanged(r.event);
+});
+
+test('finding 1: names with a typographic apostrophe or combining accents are accepted', () => {
+  for (const name of ['O’Brien', 'Ána Lee', 'राज शर्मा', "O'Neil", 'Jean-Luc']) {
+    assert.equal(reserve(fresh(), { name, seats: '1' }).reasonCode, 'confirmed', name);
+  }
+});

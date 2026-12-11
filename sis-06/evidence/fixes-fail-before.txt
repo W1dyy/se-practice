@@ -1,0 +1,58 @@
+✔ T1 normal: Mira Ito reserves 2 seats (1.4926ms)
+✔ T2 boundary: 4 seats, the maximum, is confirmed and leaves 0 (0.2939ms)
+✔ T3 boundary: 5 seats, one past the maximum, is invalid_seats and changes nothing (0.36ms)
+✔ T4 boundary: 0 seats is invalid_seats (0.1071ms)
+✔ T5 invalid: a script tag or an empty name is invalid_name (0.1735ms)
+✔ T6 invalid: seats "abc" or "1.5" is invalid_seats (0.1881ms)
+✔ T7 repeated: the same name again, in another case and spacing, is a duplicate (0.1569ms)
+✔ T8 error: registration closed refuses the request and keeps the list (0.1038ms)
+✔ T9 boundary: asking for more seats than are left is not_enough_seats (0.1408ms)
+✔ reserve never changes the event it was given (0.2582ms)
+✖ finding 3: malformed input returns a rejected result instead of throwing (0.2012ms)
+✖ finding 1: names with a typographic apostrophe or combining accents are accepted (1.1293ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 10
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.1982
+
+✖ failing tests:
+
+test at tests\reservation.test.js:84:1
+✖ finding 3: malformed input returns a rejected result instead of throwing (0.2012ms)
+  TypeError: Cannot read properties of null (reading 'name')
+      at validateRequest (file:///C:/Users/s8776/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/c296dabf-088d-40e5-84b5-8612819d24d8/673df88e-16e4-4530-8522-399f69b2c8b5/scratch-2026-11-22-57f8ca/sis06/sis-06/code/validation.js:13:35)
+      at reserve (file:///C:/Users/s8776/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/c296dabf-088d-40e5-84b5-8612819d24d8/673df88e-16e4-4530-8522-399f69b2c8b5/scratch-2026-11-22-57f8ca/sis06/sis-06/code/reservation.js:27:13)
+      at TestContext.<anonymous> (file:///C:/Users/s8776/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/c296dabf-088d-40e5-84b5-8612819d24d8/673df88e-16e4-4530-8522-399f69b2c8b5/scratch-2026-11-22-57f8ca/sis06/sis-06/code/tests/reservation.test.js:85:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
+
+test at tests\reservation.test.js:91:1
+✖ finding 1: names with a typographic apostrophe or combining accents are accepted (1.1293ms)
+  AssertionError [ERR_ASSERTION]: O’Brien
+  + actual - expected
+  
+  + 'invalid_name'
+  - 'confirmed'
+  
+      at TestContext.<anonymous> (file:///C:/Users/s8776/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/c296dabf-088d-40e5-84b5-8612819d24d8/673df88e-16e4-4530-8522-399f69b2c8b5/scratch-2026-11-22-57f8ca/sis06/sis-06/code/tests/reservation.test.js:93:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'invalid_name',
+    expected: 'confirmed',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
