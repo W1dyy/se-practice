@@ -1,0 +1,26 @@
+@startsalt
+' Low-fidelity mobile wireframe (375 px): menu collapses behind a button
+{+
+  { [BA] | . | [Menu =] }
+  { ^Қазақша | Русский | English^ }
+  ==
+  {
+    <b>H1: page title
+    "Lead paragraph,   "
+    "wraps to 375 px   "
+    .
+    {+ Card: heading }
+    {+ "text           " }
+    {+ [Link to PR ->] }
+    .
+    {+ Card: heading }
+    {+ "text           " }
+  }
+  ==
+  { Privacy statement }
+  { GitHub: W1dyy }
+  .
+  Menu open:
+  {+ Home | Learning | Projects | Contact }
+}
+@endsalt

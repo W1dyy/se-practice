@@ -1,0 +1,62 @@
+# tsis-01/submission.yml — your declaration for the TSIS (the brief's 04_Demo.txt, as facts).
+#
+# Facts only. Every explanation goes in report.md; nothing here repeats prose.
+# NO CREDENTIALS of any kind: no passwords, no test accounts. A login is shown at the defence.
+# Fill every value. Check it before you push:
+#
+#     python tests/validate_submission.py
+#
+# The validator checks shape, never quality. A green run is the floor, not the grade.
+# If you cannot run Python, fill the file by hand against the comments — a malformed
+# file costs you nothing if the content is there.
+
+schema: 1
+assignment: "tsis-01"           # do not edit
+
+student:
+  name: "Bakhytzhan Amir"   # as in the university register
+  student_id: "24B031694"   # e.g. 00X000000  (here only: never on the website)
+  group: "MON 16:00-19:00"   # your group code, as in the timetable
+  github: "W1dyy"   # username only, not a URL
+
+assistant:
+  tool: "Claude Code"   # the vibe-coding platform or assistant, e.g. Bolt.new, Lovable, Cursor
+  model: "claude-opus-5-5 (main session and the builder subagent); claude-sonnet-5-5 (planning, testing and review subagents)"   # exactly as in report.md section 1, or: not displayed
+
+site:                           # exactly as in report.md section 9.1
+  url: "https://bamirresume.page.gd/portfolio/"   # https://your-name.infinityfreeapp.com  - HTTPS, no student ID
+  final_commit: "6bfce7b"   # the commit the release was built from
+  release_tag: "tsis-01-release"   # e.g. tsis-01-release
+  launch_date: "2026-12-12"   # YYYY-MM-DD
+  languages: [kk, ru, en]   # the language codes of the site, e.g. [kk, ru, en]
+  authentication: none   # none | implemented
+
+counts:                         # the checker prints these under --json "measured"
+  functional_requirements: 10   # FR rows in report.md 2.2
+  nonfunctional_requirements: 7   # NFR rows in report.md 2.2
+  user_stories: 7   # US rows in report.md 2.3
+  acceptance_criteria: 8   # AC rows in report.md 2.3
+  tests: 13   # executed tests in report.md 7.2
+  tests_passed: 13   # of those, PASS
+  exchanges: 6   # complete exchanges in ai-evidence.md
+
+checker:                        # from your LAST run of python tests/check_tsis.py
+  pass: 25
+  fail: 1
+  error: 0
+  commit: "cd96aa4"   # the commit you ran it at: git rev-parse --short HEAD
+                                # (normally the commit just before you commit this file — that is fine)
+  known_fails: [L1]   # every check still FAIL or ERROR, as in report.md 9.3, e.g. [E2]
+
+review_findings:
+  - "FR-10, site/404.html (accepted): the 404 page broke under deep URLs; fixed with a base element, verified by T-13"
+  - "FR-08, site/js/app.js, T-09 (accepted, then debugged): a blocked pop-up cannot be detected; fallback link added and the status text no longer claims a tab opened"
+  - "AC-02, site/js/app.js (rejected): hiding the page until lang/*.json loads would blank it if the script fails; the English fallback stays"
+honesty:
+  free_plans_only: no   # yes | no   no subscription, host or domain was bought
+  content_truthful: yes   # yes | no   every fact about me on the site is true
+  no_private_data_published: yes   # yes | no   no student ID, address, phone, grades or documents
+  permissions_obtained: yes   # yes | no   for anything about another person (yes if there is none)
+  translations_reviewed: no   # yes | no   I reviewed every language myself
+  runs_unedited: yes   # yes | no   every prompt, response and result is pasted as it was
+  ai_usage_disclosed: yes   # yes | no   AI_USAGE.md and ai-evidence.md are complete

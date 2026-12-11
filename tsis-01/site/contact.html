@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Contact — Bakhytzhan Amir</title>
+  <meta name="description" content="Write to me through a public GitHub issue. Privacy statement of this site.">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <svg class="logo" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <title id="logo-title">BA</title>
+          <rect x="1.5" y="1.5" width="37" height="37" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <path class="logo-accent" d="M1.5 10V1.5H10M30 38.5h8.5V30" fill="none" stroke-width="3"/>
+          <text x="20" y="25.5" text-anchor="middle" font-family="ui-monospace, Consolas, monospace" font-size="15" font-weight="700" fill="currentColor">BA</text>
+        </svg>
+        <span class="brand-name" data-i18n="site.name">Bakhytzhan Amir</span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="menu-icon" aria-hidden="true"></span>
+        <span data-i18n="menu.button">Menu</span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main menu" data-i18n-attr="aria-label:nav.label">
+        <ul>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="learning.html" data-i18n="nav.learning">Learning</a></li>
+          <li><a href="projects.html" data-i18n="nav.projects">Projects</a></li>
+          <li><a href="contact.html" aria-current="page" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang-switch" role="group" aria-label="Site language" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-lang="kk" lang="kk" aria-pressed="false" data-i18n="lang.kk">Қазақша</button>
+        <button type="button" data-lang="ru" lang="ru" aria-pressed="false" data-i18n="lang.ru">Русский</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="true" data-i18n="lang.en">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+    <div class="page-head">
+      <p class="sheet-no" aria-hidden="true">04 / 04</p>
+      <h1 data-i18n="contact.heading">Contact</h1>
+      <p class="lead" data-i18n="contact.intro">Use this form to write to me. It opens a prefilled issue form on GitHub in a new tab; this site itself sends and stores nothing.</p>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-main">
+        <section class="notice" aria-labelledby="notice-heading">
+          <h2 id="notice-heading" data-i18n="contact.notice.heading">Before you write</h2>
+          <ul>
+            <li data-i18n="contact.notice.public">GitHub issues are public: anyone can read them, including your name and your message. Do not include other personal data (phone number, address, e-mail and so on).</li>
+            <li data-i18n="contact.notice.account">You need a GitHub account to submit the issue.</li>
+          </ul>
+        </section>
+
+        <form id="contact-form" class="form" data-issue-url="https://github.com/W1dyy/se-practice/issues/new" novalidate>
+          <div class="field">
+            <label for="name"><span data-i18n="form.name">Your name</span> <span class="req" data-i18n="form.requiredMark">(required)</span></label>
+            <p id="name-hint" class="hint" data-i18n="form.nameHint">2–60 characters: letters, spaces, hyphens and apostrophes.</p>
+            <input id="name" name="name" type="text" autocomplete="name" required maxlength="60" aria-describedby="name-hint name-error">
+            <p id="name-error" class="error"></p>
+          </div>
+
+          <div class="field">
+            <label for="topic" data-i18n="form.topic">Topic</label>
+            <select id="topic" name="topic" aria-describedby="topic-error">
+              <option value="question" data-i18n="form.topic.question">Question</option>
+              <option value="feedback" data-i18n="form.topic.feedback">Feedback</option>
+              <option value="collaboration" data-i18n="form.topic.collaboration">Collaboration</option>
+            </select>
+            <p id="topic-error" class="error"></p>
+          </div>
+
+          <div class="field">
+            <label for="message"><span data-i18n="form.message">Message</span> <span class="req" data-i18n="form.requiredMark">(required)</span></label>
+            <p id="message-hint" class="hint" data-i18n="form.messageHint">10–1000 characters.</p>
+            <textarea id="message" name="message" rows="8" required maxlength="1000" aria-describedby="message-hint message-error"></textarea>
+            <p id="message-error" class="error"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn"><span data-i18n="form.submit">Open GitHub issue form</span> <span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></button>
+          </div>
+
+          <p id="form-status" class="form-status" role="status"></p>
+          <p class="form-status"><a id="issue-link" href="https://github.com/W1dyy/se-practice/issues/new" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="form.status.link">If no tab opened, open the issue form with this link.</span> <span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a></p>
+        </form>
+
+        <p class="direct-link"><a href="https://github.com/W1dyy/se-practice/issues/new" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.direct">Or open an empty issue form on GitHub</span> <span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a></p>
+      </div>
+
+      <section id="privacy" class="card privacy" aria-labelledby="privacy-heading">
+        <h2 id="privacy-heading" data-i18n="privacy.heading">Privacy</h2>
+        <ul>
+          <li data-i18n="privacy.p1">The site itself sets no cookies. The free host InfinityFree adds one technical cookie, __test, to block bots.</li>
+          <li data-i18n="privacy.p2">There are no analytics or trackers.</li>
+          <li data-i18n="privacy.p3">Only your language choice is saved, in your browser's localStorage.</li>
+          <li data-i18n="privacy.p4">No personal data is collected.</li>
+          <li data-i18n="privacy.p5">Your message goes to GitHub only if you send it there yourself.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- English fallback for texts that app.js shows later (errors, status). Never displayed. -->
+    <div class="i18n-strings" hidden>
+      <span data-i18n="form.error.nameRequired">Please enter your name.</span>
+      <span data-i18n="form.error.nameLength">The name must be 2 to 60 characters long.</span>
+      <span data-i18n="form.error.nameChars">Use only letters, spaces, hyphens and apostrophes.</span>
+      <span data-i18n="form.error.topicInvalid">Choose a topic from the list.</span>
+      <span data-i18n="form.error.messageRequired">Please write a message.</span>
+      <span data-i18n="form.error.messageLength">The message must be 10 to 1000 characters long.</span>
+      <span data-i18n="form.status.opened">The GitHub issue form should open in a new tab. If it did not, use the link below. Nothing was stored on this site.</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p class="privacy-note" data-i18n="footer.privacy">No trackers: the site saves only your language choice; the free host adds one technical cookie (__test) against bots.</p>
+      <p><a href="https://github.com/W1dyy" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.github">My GitHub (W1dyy)</span> <span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a></p>
+    </div>
+  </footer>
+</body>
+</html>
