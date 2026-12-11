@@ -1,0 +1,14 @@
+# Apache settings for the site in htdocs/portfolio/ (InfinityFree).
+
+# Custom "not found" page (path from the domain root).
+ErrorDocument 404 /portfolio/404.html
+
+# Force HTTPS. InfinityFree sits behind a proxy, so also check
+# X-Forwarded-Proto; both conditions must say "not HTTPS" before we
+# redirect, which avoids a redirect loop.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
