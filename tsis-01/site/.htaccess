@@ -12,3 +12,11 @@ ErrorDocument 404 /portfolio/404.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
+
+# Review finding 4: security headers (if the host allows mod_headers).
+# HSTS is left out on purpose: the domain is a shared free subdomain.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+</IfModule>

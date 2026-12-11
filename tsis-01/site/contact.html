@@ -15,7 +15,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <svg class="logo" width="40" height="40" viewBox="0 0 40 40" role="img" aria-labelledby="logo-title" focusable="false">
+        <svg class="logo" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
           <title id="logo-title">BA</title>
           <rect x="1.5" y="1.5" width="37" height="37" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
           <path class="logo-accent" d="M1.5 10V1.5H10M30 38.5h8.5V30" fill="none" stroke-width="3"/>
@@ -58,7 +58,7 @@
         <section class="notice" aria-labelledby="notice-heading">
           <h2 id="notice-heading" data-i18n="contact.notice.heading">Before you write</h2>
           <ul>
-            <li data-i18n="contact.notice.public">GitHub issues are public: anyone can read them. Do not include personal data (phone number, address, e-mail and so on) in your message.</li>
+            <li data-i18n="contact.notice.public">GitHub issues are public: anyone can read them, including your name and your message. Do not include other personal data (phone number, address, e-mail and so on).</li>
             <li data-i18n="contact.notice.account">You need a GitHub account to submit the issue.</li>
           </ul>
         </section>
@@ -93,6 +93,7 @@
           </div>
 
           <p id="form-status" class="form-status" role="status"></p>
+          <p class="form-status"><a id="issue-link" href="https://github.com/W1dyy/se-practice/issues/new" target="_blank" rel="noopener noreferrer" hidden><span data-i18n="form.status.link">If no tab opened, open the issue form with this link.</span> <span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a></p>
         </form>
 
         <p class="direct-link"><a href="https://github.com/W1dyy/se-practice/issues/new" target="_blank" rel="noopener noreferrer"><span data-i18n="contact.direct">Or open an empty issue form on GitHub</span> <span class="visually-hidden" data-i18n="a11y.newTab">(opens in a new tab)</span></a></p>

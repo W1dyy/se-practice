@@ -321,6 +321,13 @@
 
       window.open(url, '_blank', 'noopener,noreferrer');
       setMessage(status, 'form.status.opened');
+      // Review finding 3: with noopener, window.open() returns null even when the tab opened,
+      // so a blocked pop-up cannot be detected. Always offer the same URL as a real link.
+      var issueLink = document.getElementById('issue-link');
+      if (issueLink) {
+        issueLink.href = url;
+        issueLink.hidden = false;
+      }
     });
   }
 

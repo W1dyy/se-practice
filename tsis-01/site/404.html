@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- Review finding 1: Apache serves this page at any missing URL, also deep ones like /portfolio/a/b,
+       so relative paths are resolved from the site folder. -->
+  <base href="/portfolio/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="robots" content="noindex">
@@ -16,7 +19,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <svg class="logo" width="40" height="40" viewBox="0 0 40 40" role="img" aria-labelledby="logo-title" focusable="false">
+        <svg class="logo" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
           <title id="logo-title">BA</title>
           <rect x="1.5" y="1.5" width="37" height="37" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/>
           <path class="logo-accent" d="M1.5 10V1.5H10M30 38.5h8.5V30" fill="none" stroke-width="3"/>
