@@ -1,15 +1,15 @@
-✔ T1 normal: Mira Ito reserves 2 seats (1.5907ms)
-✔ T2 boundary: 4 seats, the maximum, is confirmed and leaves 0 (0.5652ms)
-✔ T3 boundary: 5 seats, one past the maximum, is invalid_seats and changes nothing (0.3729ms)
-✔ T4 boundary: 0 seats is invalid_seats (0.1114ms)
-✔ T5 invalid: a script tag or an empty name is invalid_name (0.1728ms)
-✔ T6 invalid: seats "abc" or "1.5" is invalid_seats (0.1665ms)
-✔ T7 repeated: the same name again, in another case and spacing, is a duplicate (0.1371ms)
-✔ T8 error: registration closed refuses the request and keeps the list (0.0996ms)
-✔ T9 boundary: asking for more seats than are left is not_enough_seats (0.1415ms)
-✔ reserve never changes the event it was given (0.3671ms)
-✔ finding 3: malformed input returns a rejected result instead of throwing (0.1176ms)
-✔ finding 1: names with a typographic apostrophe or combining accents are accepted (0.842ms)
+✔ T1 normal: Mira Ito reserves 2 seats (2.5112ms)
+✔ T2 boundary: 4 seats, the maximum, is confirmed and leaves 0 (0.7737ms)
+✔ T3 boundary: 5 seats, one past the maximum, is invalid_seats and changes nothing (0.644ms)
+✔ T4 boundary: 0 seats is invalid_seats (0.1663ms)
+✔ T5 invalid: a script tag or an empty name is invalid_name (0.268ms)
+✔ T6 invalid: seats "abc" or "1.5" is invalid_seats (0.3234ms)
+✔ T7 repeated: the same name again, in another case and spacing, is a duplicate (0.3665ms)
+✔ T8 error: registration closed refuses the request and keeps the list (0.1499ms)
+✔ T9 boundary: asking for more seats than are left is not_enough_seats (0.1817ms)
+✔ reserve never changes the event it was given (0.2877ms)
+✔ finding 3: malformed input returns a rejected result instead of throwing (0.1233ms)
+✔ finding 1: names with a typographic apostrophe or combining accents are accepted (0.9869ms)
 ℹ tests 12
 ℹ suites 0
 ℹ pass 12
@@ -17,4 +17,4 @@
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 123.3142
+ℹ duration_ms 151.2487

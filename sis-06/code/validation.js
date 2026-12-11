@@ -12,12 +12,12 @@ export function normalizeName(raw) {
 
 export function validateRequest(form) {
   // Finding 3: a missing or malformed form is rejected like an empty one instead of throwing.
-  form = form && typeof form === 'object' ? form : {};
-  const name = normalizeName(form.name);
+  const input = form && typeof form === 'object' ? form : {};
+  const name = normalizeName(input.name);
   if (name.length < 2 || name.length > 40 || !NAME_RE.test(name)) {
     return { ok: false, reasonCode: 'invalid_name' };
   }
-  const seatsText = String(form.seats ?? '').trim();
+  const seatsText = String(input.seats ?? '').trim();
   if (!/^\d+$/.test(seatsText)) return { ok: false, reasonCode: 'invalid_seats' };
   const seats = Number(seatsText);
   if (seats < MIN_SEATS || seats > MAX_SEATS) return { ok: false, reasonCode: 'invalid_seats' };
