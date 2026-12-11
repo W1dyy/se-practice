@@ -91,7 +91,7 @@
   "form.error.topicInvalid": "Choose a topic from the list.",
   "form.error.messageRequired": "Please write a message.",
   "form.error.messageLength": "The message must be 10 to 1000 characters long.",
-  "form.status.opened": "A GitHub issue form was opened in a new tab. Nothing was stored on this site.",
+  "form.status.opened": "The GitHub issue form should open in a new tab. If it did not, use the link below. Nothing was stored on this site.",
   "form.status.link": "If no tab opened, open the issue form with this link.",
   "privacy.heading": "Privacy",
   "privacy.p1": "This site uses no cookies.",
